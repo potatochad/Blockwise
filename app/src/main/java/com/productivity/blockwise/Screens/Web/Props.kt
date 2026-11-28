@@ -21,6 +21,86 @@ import android.webkit.WebResourceRequest
 
 
 
+
+object AppItem {
+
+    @Composable
+    fun Menu(){
+        Icon.Menu { menu = yes }
+    }
+    @Composable
+    fun Delete(
+        mod: Mod = Mod.space(5),
+        Do: Do = {}
+    ) {
+        var show = r(no)
+
+        Icon(Icons.Default.Delete, mod = mod){
+            show.it = yes
+        }
+        IsSure(show) {
+            Do()
+        }
+    }
+
+    @Composable
+    fun <T> ItemDelete(
+        list: MutableList<T>,
+        item: T?,
+        Do: Do
+    ) {
+        if (item != null) {
+            AppItem.Delete {
+                list.delete(item)
+                Do()
+            }
+        }
+    }
+
+    @Composable
+    fun <T> FancyAdd(
+        list: MutableList<T>,
+        item: T?,
+        newItem: () -> T,
+        stop: () -> Bool = { no },
+        edit: (T) -> Unit = {},
+    ) {
+        val iconPick = if (item != null) Icons.Default.Edit else Icons.Default.Add
+
+        Icon(iconPick) {
+            if (stop()) return@Icon
+
+            val target = item ?: newItem()
+            if (item == null) list.add(target)
+
+            edit(target)
+        }
+    }
+
+
+    @Composable
+    fun Add(Do: Do = {}) {
+        Icon.Add {
+            Do()
+        }
+    }
+    @Composable
+    fun Edit(
+        noPoints: Bool = no,
+        mod: Mod = Mod.space(10),
+        Do: Do,
+    ) {
+        Icon.Edit(mod) {
+            if (!noPoints){
+                Do()
+            } else {
+                Do()
+            }
+        }
+    }
+}
+
+
 object WebProps {
 	@Composable
     fun WebPointTimer() {
@@ -328,8 +408,6 @@ object WebUtils {
 		return WebAction.Allow
 	}
 
-
-	
 }
 
 
