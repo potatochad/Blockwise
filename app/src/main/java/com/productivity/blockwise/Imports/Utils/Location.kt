@@ -16,6 +16,8 @@ import androidx.core.content.*
 import com.google.android.gms.maps.model.*
 import com.google.android.gms.location.*
 import android.Manifest.permission.*
+import androidx.annotation.RequiresPermission
+import com.google.android.gms.location.LocationRequest
 import com.google.maps.android.compose.*
 import com.google.maps.android.*
 import com.productivity.blockwise.Imports.UI_visible.*
@@ -78,17 +80,18 @@ fun location(Do: Do = {}) {
 
 
 
+@RequiresPermission(allOf = [ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION])
 fun getUserLocation(
     fusedLocationClient: FusedLocationProviderClient,
     each: Any = 1000L,
     onLocation: Do_<LatLng>,
 ) {
-    val locationRequest = com.google.android.gms.location.LocationRequest.Builder(
+    val locationRequest = LocationRequest.Builder(
         Priority.PRIORITY_HIGH_ACCURACY, toL(each)
     ).build()
 
-    val callback = object : com.google.android.gms.location.LocationCallback() {
-        override fun onLocationResult(result: com.google.android.gms.location.LocationResult) {
+    val callback = object : LocationCallback() {
+        override fun onLocationResult(result: LocationResult) {
             result.lastLocation?.let { loc ->
                 onLocation(LatLng(loc.latitude, loc.longitude))
             }
@@ -119,8 +122,10 @@ fun GeoCircle(
 	var center = LatLng(geo.Lat, geo.Lng)
 	var borderColor by r(white)
 	var borderW by r(2f)
-	
+
+    //!!!!!!NEED FIXING
 	val pin = marker(center)
+    /*
 	pin.onChange { drag ->
 		onSelect(geo.id)
 		selected.it = yes
@@ -129,6 +134,7 @@ fun GeoCircle(
 			geo.Lng = drag.longitude
 		}
 	}
+	*/
 	
 	
 	MarkerComposable(
