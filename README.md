@@ -49,7 +49,7 @@ If you have any legal or other concerns, including copyright, trademark, use of 
 
 Also, if you're still reading this, I am surprised and grateful.
 
-If you're interested: I am 17, have been programming Kotlin for almost 2 years, and for now it is my favourite language.
+If you're interested: I am 18, have been programming Kotlin for almost 2 years, and for now it is my favourite language.
 
 I haven't really watched a YouTube video on how to program and mostly free-styled it.
 
