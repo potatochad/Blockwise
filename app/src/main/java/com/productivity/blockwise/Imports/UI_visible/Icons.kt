@@ -5,6 +5,7 @@ package com.productivity.blockwise.Imports.UI_visible
 import com.productivity.blockwise.Imports.Utils.AppsAndDevice.*
 import com.productivity.blockwise.Imports.Utils.ToX.*
 import androidx.compose.material3.*
+import com.productivity.blockwise.R
 import androidx.compose.runtime.*
 import androidx.compose.foundation.*
 import androidx.compose.material.icons.Icons
