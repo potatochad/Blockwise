@@ -7,12 +7,12 @@ plugins {
 }
 
 android {
-    namespace = "com.productivity.wind"
+    namespace = "com.productivity.blockwise"
 
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.productivity.wind"
+        applicationId = "com.productivity.blockwise"
         minSdk = 28
         targetSdk = 36
         versionCode = 16

@@ -1,0 +1,75 @@
+//you cannot make js renamed: its ugly
+
+package com.productivity.blockwise.Imports.Utils.Browser
+
+import com.productivity.blockwise.Imports.Utils.Log.*
+import com.productivity.blockwise.Imports.Utils.*
+import com.productivity.blockwise.Imports.UI_visible.*
+import org.json.*
+import android.net.*
+
+
+//RUNS BEFORE PAGE LOADS
+fun Any?.importsJS() {
+    val media = getTextAsset("Media.js")
+
+    this.jsFun(media)
+}
+
+//RUNS BEFORE PAGE LOADS
+fun Any?.backgroundAudio() {
+    val media = MediaNotification()
+    var m: WebMedia? = null
+
+    /*
+    while(toWeb(this)?.open){
+        wait(5000)
+    }
+    */
+    Each(5000){
+        this.playingMedia {
+            if (it != null && it != "null" && it != "") {
+                Vlog("it: $it")
+                m = WebMedia(it)
+
+                m?.let {
+                    media.audio(it.src)
+                    media.ui {
+                        title = it.title
+                        artist = it.artist
+                        text = it.album
+                        image = m.artwork.takeIf { it.isNotEmpty() }?.let { Uri.parse(it) }
+                    }
+                }
+            }
+        }
+    }
+    
+}
+
+//needs a on pageLoad to work
+fun Any?.youtubeFilter(
+    allowOnly: ListStr? = null,
+    block: ListStr? = null,
+) {
+    val allow1 = JSONArray(allowOnly?.map { it.lowercase() } ?: emptyList<String>()).toString()
+    val block1 = JSONArray(block?.map { it.lowercase() } ?: emptyList<String>()).toString()
+
+    var jsImports = getTextAsset("Imports.js")
+    var filter = getTextAsset("YoutubeFilter.js")
+    
+    
+    this.jsFun(
+        """
+        $jsImports
+        const blockTargets = $block1;
+        const allowTargets = $allow1;
+        $filter
+        """
+    )
+}
+
+
+
+
+
