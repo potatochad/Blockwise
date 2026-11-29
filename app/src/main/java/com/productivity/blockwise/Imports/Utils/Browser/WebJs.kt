@@ -23,7 +23,7 @@ fun WebController.backgroundAudio() {
     val media = MediaNotification()
     var m: WebMedia? = null
 
-    
+    scope.launch {
     while (this.open == yes) {
         delay(10000)
         this.playingMedia {
