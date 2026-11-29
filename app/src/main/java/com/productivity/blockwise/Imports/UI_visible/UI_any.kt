@@ -66,28 +66,21 @@ fun MenuHeader(
 	title: Str = "Blockwise",
 	iconRes: Int = myAppRes,
 	iconSize: Dp = 60.dp,
-	iconTint: Color = Color(0xFFFFD700),
+	iconColor: Color = Color(0xFFFFD700),
 	titleSize: Int = 28,
-	topPadding: Dp = 8.dp,
-	bottomPadding: Dp = 20.dp,
-	StartPaddingRemove: Int = 40,
 ) {
-	val safeStartPadding = max(0.dp, (AppW+60.dp) / 4 - StartPaddingRemove.dp)
-
-	Column(
-		Modifier.space(start = safeStartPadding),
-		horizontalAlignment = Alignment.CenterHorizontally,
+	LazzyColumn(
+		Mod.center
 	) {
-		move(h = topPadding)
-
+		move(h = 20)
 		Icon(
 			iconRes,
-			color = iconTint,
+			color = iconColor,
 			size = iconSize,
 		)
 		move(4)
 		Text(title.size(titleSize))
-        move(h = bottomPadding)
+        move(h = 20)
 	}
 }
 
