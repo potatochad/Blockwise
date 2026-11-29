@@ -8,7 +8,7 @@ import com.productivity.blockwise.Imports.Utils.*
 class BootReceiver : BroadcastReceiver() {
 	override fun onReceive(context: Context, intent: Intent) {
         if (intent.action == Intent.ACTION_BOOT_COMPLETED) {
-            startForeground(BackgroundService::class)
+            // startForeground(BackgroundService::class)
         }
 	}
 }
