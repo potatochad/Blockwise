@@ -19,13 +19,12 @@ fun Any?.importsJS() {
 }
 
 //RUNS BEFORE PAGE LOADS
-fun Any?.backgroundAudio() {
-    val web = toWeb(this)
+fun WebController.backgroundAudio() {
     val media = MediaNotification()
     var m: WebMedia? = null
 
     
-    while (web?.open == yes) {
+    while (this.open == yes) {
         delay(10000)
         this.playingMedia {
             if (it != null && it != "null" && it != "") {
