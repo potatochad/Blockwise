@@ -26,14 +26,14 @@ fun Any?.backgroundAudio() {
         wait(5000)
     }
     */
-    Each(5000){
+    Each(10000){
         this.playingMedia {
             if (it != null && it != "null" && it != "") {
                 Vlog("it: $it")
                 m = WebMedia(it)
 
                 m?.let {
-                    media.audio(it.src)
+                    media.audio(it.mediaUrl)
                     media.ui {
                         title = it.title
                         artist = it.artist
