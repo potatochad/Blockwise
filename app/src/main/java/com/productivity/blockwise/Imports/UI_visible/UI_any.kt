@@ -63,7 +63,7 @@ fun EmptyBox(
 
 @Composable
 fun MenuHeader(
-	title: Str = "Wind",
+	title: Str = "Blockwise",
 	iconRes: Int = myAppRes,
 	iconSize: Dp = 60.dp,
 	iconTint: Color = Color(0xFFFFD700),
