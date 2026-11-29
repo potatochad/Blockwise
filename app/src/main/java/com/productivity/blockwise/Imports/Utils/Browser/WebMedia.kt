@@ -84,7 +84,7 @@ class WebMedia(
         "${videoWidth}x$videoHeight"
     else ""
 
-    val displayTitle get() = title.ifEmpty { src.substringAfterLast("/") }
+    val displayTitle get() = title.ifEmpty { mediaUrl.substringAfterLast("/") }
 
     fun formatTime(time: Double): Str {
         val seconds = time.toInt().coerceAtLeast(0)
