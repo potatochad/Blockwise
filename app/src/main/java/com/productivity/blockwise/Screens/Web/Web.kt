@@ -35,6 +35,8 @@ fun Main(){
 
     LazyScreen(
         top = {
+			AppItem.Menu()
+			
 			SafeMaxW {
 				WebProps.TopBarInput(web){
 					if (it.empty) goTo("WebHome")
@@ -47,7 +49,7 @@ fun Main(){
         },
         scroll = no,
         dividerP = no,
-		onBackIcon = { goTo("Main") }
+		backIcon = no,
     ) {
         WebXml(web)
     }
