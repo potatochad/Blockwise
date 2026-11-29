@@ -57,9 +57,7 @@ Web.getPlayingMedia = function() {
         artist: details?.artist || "",
         album: details?.album || "",
         artwork: details?.artwork?.[0]?.src || "",
-        
-        //✴️RENAME THIS: SHOULD BE mediaUrl
-        src: it.currentSrc || it.src || "",
+        mediaUrl: it.currentSrc || it.src || "",
         currentTime: it.currentTime,
         duration: Number.isFinite(it.duration) ? it.duration : null,
         muted: it.muted,
