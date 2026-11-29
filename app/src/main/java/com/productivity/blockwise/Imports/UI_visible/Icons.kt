@@ -137,7 +137,7 @@ fun BigIcon(
 	)
 }
 
-val myAppRes: Int = R.drawable.appicon
+val myAppRes: Int = R.drawable.app_icon_monocrome
 
 
 
