@@ -21,6 +21,25 @@ import android.webkit.WebResourceRequest
 
 
 
+@Composable
+fun Menu() {
+    LazzyColumn(Mod.black().maxS()) {
+		move(20)
+        MenuHeader()
+		move(20)
+        LazyItem(
+            icon = { Icon.Chat() },
+            title = "Support",
+            onClick = { SendEmail(); menu = no },
+        )
+        LazyItem(
+            icon = { Icon.Landscape() },
+            title = "Settings",
+            onClick = { goTo("SettingsScreen"); menu = no },         
+        )
+    }
+}
+
 
 object AppItem {
 
