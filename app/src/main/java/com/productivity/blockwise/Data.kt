@@ -229,8 +229,9 @@ fun AppStart() {
 		}
 		
 		getMyAppLogs()
-		
 	}
+
+	LazyMenu { Menu() }
 	
     MyNavGraph(navController = AppNav)
 }
