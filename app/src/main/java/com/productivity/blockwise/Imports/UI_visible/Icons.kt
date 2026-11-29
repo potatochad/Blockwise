@@ -137,7 +137,7 @@ fun BigIcon(
 	)
 }
 
-val myAppRes: Int = R.drawable.baseline_radar_24
+val myAppRes: Int = R.drawable.appicon
 
 
 
