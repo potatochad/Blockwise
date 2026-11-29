@@ -1,4 +1,4 @@
-// media.size
+// media.size 
 Object.defineProperty(HTMLMediaElement.prototype, "size", {
     get() {
         return this.clientWidth * this.clientHeight;
