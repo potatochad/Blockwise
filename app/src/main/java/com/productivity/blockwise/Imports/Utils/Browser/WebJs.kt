@@ -22,12 +22,9 @@ fun Any?.backgroundAudio() {
     val media = MediaNotification()
     var m: WebMedia? = null
 
-    /*
-    while(toWeb(this)?.open){
-        wait(5000)
-    }
-    */
-    Each(10000){
+    
+    while (web?.open == yes) {
+        delay(10000)
         this.playingMedia {
             if (it != null && it != "null" && it != "") {
                 Vlog("it: $it")
