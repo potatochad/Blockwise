@@ -18,6 +18,7 @@ fun Any?.importsJS() {
 
 //RUNS BEFORE PAGE LOADS
 fun Any?.backgroundAudio() {
+    val web = toWeb(this)
     val media = MediaNotification()
     var m: WebMedia? = null
 
