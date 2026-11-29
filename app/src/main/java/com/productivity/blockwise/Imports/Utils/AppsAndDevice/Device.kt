@@ -42,7 +42,7 @@ fun CopyToClipboard(txt: Str) {
 
 fun SendEmail(
 	recipient: Str = "productivity.shield@gmail.com",
-	subject: Str = "Support Request – App Issue",
+	subject: Str = "Support Request – App Issue regarding Blockwise",
 	includePhoneInfo: Bool = yes,
 	prefillMessage: Str = "I'm experiencing the following issue with the app:\n\n",
 ) {
