@@ -218,8 +218,6 @@ suspend fun BackgroundWork(notifi: LazyNotification){
 
 @Composable
 fun AppStart() {
-	startForeground(BackgroundService::class)
-	
 	Keyboard.track()
 	AppFocus.track()
 
