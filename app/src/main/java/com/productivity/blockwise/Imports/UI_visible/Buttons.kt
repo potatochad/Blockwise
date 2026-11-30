@@ -71,12 +71,10 @@ fun BasicSlider(
     },
     onChange: Do_<Float>,
 ) {
-    val sliderState = remember(valueRange) {
-        SliderState(
-            value = value.coerceIn(valueRange),
-            valueRange = valueRange
-        )
-    }
+	val sliderState = rememberSliderState(
+		value = value.coerceIn(valueRange),
+		valueRange = valueRange
+	)
 
     LaunchedEffect(value) {
         sliderState.value = value.coerceIn(valueRange)
