@@ -73,9 +73,9 @@ fun BasicSlider(
 ) {
 	val sliderState = rememberSliderState(
 		value = value.coerceIn(valueRange),
-		valueRange = valueRange
+		trackRange = valueRange
 	)
-
+	
     LaunchedEffect(value) {
         sliderState.value = value.coerceIn(valueRange)
     }
