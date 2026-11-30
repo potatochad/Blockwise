@@ -20,7 +20,7 @@ class WebController(
 		//should run first
 		onPageCommitVisible {
 			webView.importsJS()
-			webView.backgroundAudio()
+			this.backgroundAudio()
 		}
 		onPageFinished {
 			webView.gray(90f)
