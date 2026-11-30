@@ -9,12 +9,12 @@ plugins {
 android {
     namespace = "com.productivity.blockwise"
 
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.productivity.blockwise"
         minSdk = 28
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 16
         versionName = "2.2"
 
@@ -50,9 +50,6 @@ android {
         compose = true
         buildConfig = true
         viewBinding = true
-    }
-    composeOptions {
-        kotlinCompilerExtensionVersion = "1.6.11"
     }
     packaging {
         resources {
