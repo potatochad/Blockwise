@@ -12,14 +12,6 @@ import com.productivity.blockwise.Imports.Utils.Browser.*
 @Composable
 fun WebXml(web: WebController) {
     BackHandler { web.back() }
-
-    RunOnce {
-        web.open = yes
-        
-        onDispose {
-            web.open = no
-        }
-    }
     
     AndroidView(
         factory = { 
