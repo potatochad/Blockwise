@@ -29,11 +29,9 @@ fun WebController.backgroundAudio() {
 
     audioJob = appScope.launch {
     while (Bar.leftApp == no) {
-        Vlog("Bar.LeftApp = ${Bar.leftApp}")
-        delay(10000)
         web.playingMedia {
             if (it != null && it != "null" && it != "") {
-                //Vlog("it: $it")
+                Vlog("it: $it")
                 m = WebMedia(it)
 
                 m?.let {
@@ -47,6 +45,7 @@ fun WebController.backgroundAudio() {
                 }
             }
         }
+        delay(10000)
     }
     }
     
