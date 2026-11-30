@@ -22,7 +22,7 @@ fun Any?.importsJS() {
 
 //RUNS BEFORE PAGE LOADS
 fun WebController.backgroundAudio() {
-    val web = this
+    val web = this//.launch blocks "this"
     val media = MediaNotification()
     var m: WebMedia? = null
 
