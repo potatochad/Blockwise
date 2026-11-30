@@ -27,7 +27,7 @@ fun WebController.backgroundAudio() {
     var m: WebMedia? = null
 
     audioJob = appScope.launch {
-    while (web.open == yes) {
+    while (Bar.leftApp == no) {
         delay(10000)
         web.playingMedia {
             if (it != null && it != "null" && it != "") {
