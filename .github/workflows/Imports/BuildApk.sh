@@ -47,7 +47,7 @@ Build_APK() {
 
     log "🚀 Building signed APK..."
 
-    ./gradlew assembleRelease -x ktlintCheck -x ktlintKotlinScriptCheck \
+    ./gradlew assembleRelease --quiet -x ktlintCheck -x ktlintKotlinScriptCheck \
         -Pandroid.injected.signing.store.file="$KEYSTORE_PATH" \
         -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
         -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
