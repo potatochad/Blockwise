@@ -41,15 +41,15 @@ import androidx.compose.animation.*
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BasicSlider(
-	value: Float = 10f,
+    value: Float = 10f,
     mod: Mod = Mod.space(15, 0),
     valueRange: ClosedFloatingPointRange<Float> = 0f..100f,
     enabled: Bool = yes,
-    thumb: ui = {
+    thumb: ui_<SliderState> = {
         SliderDefaults.Thumb(
             interactionSource = r { MutableInteractionSource() },
             thumbSize = DpSize(16.dp, 16.dp),
-			colors = SliderDefaults.colors(
+            colors = SliderDefaults.colors(
                 thumbColor = gold
             )
         )
@@ -63,37 +63,46 @@ fun BasicSlider(
                 activeTrackColor = gold,
                 inactiveTrackColor = gray,
                 activeTickColor = transparent,
-                inactiveTickColor = transparent,
+                inactiveTickColor = transparent
             ),
-			drawStopIndicator = null,
-			drawTick = { _, _ -> }
+            drawStopIndicator = null,
+            drawTick = { _, _ -> }
         )
     },
-	onChange: Do_<Float>,
+    onChange: Do_<Float>,
 ) {
+    val sliderState = remember(valueRange) {
+        SliderState(
+            value = value.coerceIn(valueRange),
+            valueRange = valueRange
+        )
+    }
 
-    var sliderPosition by r { mutableFloatStateOf(value) }
-    val interactionSource = r { MutableInteractionSource() }
+    LaunchedEffect(value) {
+        sliderState.value = value.coerceIn(valueRange)
+    }
+
+    val interactionSource = remember {
+        MutableInteractionSource()
+    }
 
     Slider(
+        state = sliderState,
         modifier = mod,
-        value = sliderPosition,
+        enabled = enabled,
+        interactionSource = interactionSource,
         onValueChange = {
-            sliderPosition = it
             onChange(it)
         },
-        interactionSource = interactionSource,
-        valueRange = valueRange,
-        enabled = enabled,
-        track = {
-            track(it)
-        },
         thumb = {
-            thumb()
+            thumb(sliderState)
+        },
+        track = {
+            track(sliderState)
         }
     )
-
 }
+
 
 @Composable
 fun click(x: UI, Do: Do) {
