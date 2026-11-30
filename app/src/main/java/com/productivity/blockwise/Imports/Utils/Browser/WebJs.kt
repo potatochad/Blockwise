@@ -22,13 +22,14 @@ fun Any?.importsJS() {
 
 //RUNS BEFORE PAGE LOADS
 fun WebController.backgroundAudio() {
+    val web = this
     val media = MediaNotification()
     var m: WebMedia? = null
 
     appScope.launch {
-    while (this.open == yes) {
+    while (web.open == yes) {
         delay(10000)
-        this.playingMedia {
+        web.playingMedia {
             if (it != null && it != "null" && it != "") {
                 Vlog("it: $it")
                 m = WebMedia(it)
