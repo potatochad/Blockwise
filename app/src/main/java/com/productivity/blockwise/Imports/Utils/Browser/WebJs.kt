@@ -7,8 +7,7 @@ import com.productivity.blockwise.Imports.Utils.*
 import com.productivity.blockwise.Imports.UI_visible.*
 import com.productivity.blockwise.Imports.Utils.ToX.*
 import com.productivity.blockwise.Imports.Utils.AppsAndDevice.*   
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.*
 import org.json.*
 import android.net.*
 
@@ -21,12 +20,13 @@ fun Any?.importsJS() {
 }
 
 //RUNS BEFORE PAGE LOADS
+private var audioJob: Job? = null
 fun WebController.backgroundAudio() {
     val web = this//.launch blocks "this"
     val media = MediaNotification()
     var m: WebMedia? = null
 
-    appScope.launch {
+    audioJob = appScope.launch {
     while (web.open == yes) {
         delay(10000)
         web.playingMedia {
