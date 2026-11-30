@@ -21,11 +21,6 @@ android {
         targetSdk = 37
         versionCode = 16
         versionName = "2.2"
-
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        vectorDrawables {
-            useSupportLibrary = true
-        }
     }
 
     buildTypes {
@@ -64,7 +59,6 @@ android {
 
 ktlint {
     android.set(true)
-    outputColorName.set("RED")
     ignoreFailures.set(false)
 }
 
