@@ -50,32 +50,32 @@ object MediaSessionManager {
 
     private val scope = CoroutineScope(Dispatchers.Main.immediate)
 
-    private val _currentMetadata = MutableStateFlow<BrowserMediaMetadata?>(null)
+    private val _currentMetadata = mStateFlow<BrowserMediaMetadata?>(null)
     val currentMetadata = _currentMetadata.asStateFlow()
 
-    private val _playbackState = MutableStateFlow(BrowserPlaybackState.IDLE)
+    private val _playbackState = mStateFlow(BrowserPlaybackState.IDLE)
     val playbackState = _playbackState.asStateFlow()
 
-    private val _activeMediaTabId = MutableStateFlow<Str?>(null)
+    private val _activeMediaTabId = mStateFlow<Str?>(null)
     val activeMediaTabId = _activeMediaTabId.asStateFlow()
 
-    private val _currentPositionMs = MutableStateFlow(0L)
+    private val _currentPositionMs = mStateFlow(0L)
     val currentPositionMs = _currentPositionMs.asStateFlow()
 
     /** Playback speed reported by the page, surfaced in the system media player. */
-    private val _currentPlaybackRate = MutableStateFlow(1f)
+    private val _currentPlaybackRate = mStateFlow(1f)
     val currentPlaybackRate = _currentPlaybackRate.asStateFlow()
 
-    private val _controlActions = MutableSharedFlow<MediaControlAction>(extraBufferCapacity = 16)
+    private val _controlActions = mSharedFlow<MediaControlAction>(extraBufferCapacity = 16)
     val controlActions = _controlActions.asSharedFlow()
 
     // Strong/weak registry of WebViews per tabId so background commands can be directly dispatched
-    private val webViewRegistry = java.util.concurrent.ConcurrentHashMap<String, java.lang.ref.WeakReference<android.webkit.WebView>>()
+    private val webViewRegistry = java.util.concurrent.ConcurrentHashMap<Str, java.lang.ref.WeakReference<android.webkit.WebView>>()
 
     @Volatile
-    private var isServiceActive = false
+    private var isServiceActive = no
 
-    fun registerWebView(tabId: String, webView: android.webkit.WebView) {
+    fun registerWebView(tabId: Str, webView: android.webkit.WebView) {
         webViewRegistry[tabId] = java.lang.ref.WeakReference(webView)
     }
 
