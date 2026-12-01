@@ -21,11 +21,11 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 data class BrowserMediaMetadata(
-    val title: String,
-    val artist: String,
-    val album: String = "",
-    val artworkUrl: String = "",
-    val tabId: String = "",
+    val title: Str,
+    val artist: Str,
+    val album: Str = "",
+    val artworkUrl: Str = "",
+    val tabId: Str = "",
     val durationMs: Long = 0L
 )
 
@@ -56,7 +56,7 @@ object MediaSessionManager {
     private val _playbackState = MutableStateFlow(BrowserPlaybackState.IDLE)
     val playbackState = _playbackState.asStateFlow()
 
-    private val _activeMediaTabId = MutableStateFlow<String?>(null)
+    private val _activeMediaTabId = MutableStateFlow<Str?>(null)
     val activeMediaTabId = _activeMediaTabId.asStateFlow()
 
     private val _currentPositionMs = MutableStateFlow(0L)
