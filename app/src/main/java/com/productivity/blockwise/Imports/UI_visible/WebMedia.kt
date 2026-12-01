@@ -88,11 +88,11 @@ object MediaSessionManager {
 
     fun updateMetadata(
         context: Context,
-        tabId: String,
-        title: String,
-        artist: String,
-        album: String = "",
-        artworkUrl: String = "",
+        tabId: Str,
+        title: Str,
+        artist: Str,
+        album: Str = "",
+        artworkUrl: Str = "",
         durationMs: Long = 0L
     ) {
         val cleanTitle = title.trim().ifBlank { "Playing Audio" }
@@ -135,7 +135,7 @@ object MediaSessionManager {
 
     fun updatePlaybackState(
         context: Context,
-        tabId: String,
+        tabId: Str,
         state: BrowserPlaybackState
     ) {
         val isCurrentlyActive = _playbackState.value == BrowserPlaybackState.PLAYING || _playbackState.value == BrowserPlaybackState.BUFFERING
