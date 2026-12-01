@@ -4,6 +4,7 @@
 
 package com.productivity.blockwise.Imports.Utils.Browser
 
+import com.productivity.blockwise.Imports.UI_visible.*
 import android.content.*
 import androidx.compose.runtime.*
 import android.webkit.*
@@ -16,6 +17,8 @@ import android.util.Log
 class WebController(
     ctx: Context //!NEEDS ONLY LOCAL CONTEXT
 ): WebEngine(ctx) {  
+	val media = WebMediaNotification()
+	
 	init {
 		media.connect(webView)
 		//should run first
@@ -63,8 +66,6 @@ class WebController(
 			}
 		)
 	}
-
-	val media = WebMediaNotification()
    
 	val web: WebView?
         get() = webView
