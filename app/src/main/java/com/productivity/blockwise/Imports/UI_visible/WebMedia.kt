@@ -9,9 +9,6 @@ import com.productivity.blockwise.Imports.Utils.Log.*
 import com.productivity.blockwise.Imports.Utils.AppsAndDevice.*
 import com.productivity.blockwise.Imports.Utils.*
 import android.app.NotificationManager
-import android.content.Context
-import android.content.Intent
-import android.os.Build
 import kotlinx.coroutines.flow.*
 import android.webkit.WebView
 import java.lang.ref.WeakReference
@@ -33,8 +30,6 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import androidx.media.app.NotificationCompat.MediaStyle
-import com.example.MainActivity
-import com.example.R
 import android.util.LruCache
 import kotlinx.coroutines.*
 import java.net.HttpURLConnection
@@ -654,22 +649,6 @@ class MediaPlaybackService : Service() {
         promoteToForeground(initialNotification)
     }
 
-    /** PendingIntent that reopens the browser on the tab which is playing media. */
-    private fun buildSessionActivityIntent(tabId: String): PendingIntent {
-        val openAppIntent = Intent(this, MainActivity::class.java).apply {
-            flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
-            if (tabId.isNotBlank()) {
-                putExtra(EXTRA_MEDIA_TAB_ID, tabId)
-            }
-        }
-        return PendingIntent.getActivity(
-            this,
-            0,
-            openAppIntent,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-        )
-    }
-
     private fun setupMediaSession() {
         val session = MediaSessionCompat(this, "FeatherMediaSession")
         session.setFlags(
@@ -1048,16 +1027,6 @@ class MediaPlaybackService : Service() {
         isPlaying: Boolean,
         artwork: Bitmap?
     ): Notification {
-        val openAppIntent = Intent(this, MainActivity::class.java).apply {
-            flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
-        }
-        val contentPendingIntent = PendingIntent.getActivity(
-            this,
-            0,
-            openAppIntent,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-        )
-
         val prevIntent = PendingIntent.getService(
             this,
             1,
@@ -1091,7 +1060,7 @@ class MediaPlaybackService : Service() {
         val playPauseTitle = if (isPlaying) "Pause" else "Play"
 
         val builder = NotificationCompat.Builder(this, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_media_notification)
+            .setSmallIcon(myAppRes)
             .setContentTitle(title)
             .setContentText(artist)
             .setSubText(album)
@@ -1180,7 +1149,7 @@ class MediaPlaybackService : Service() {
     private fun downloadBitmap(urlString: String): Bitmap? {
         var connection: HttpURLConnection? = null
         return try {
-            val proxy = com.example.privacy.ProfileProxyManager.getActiveJavaNetProxy() ?: return null
+            val proxy = ProfileProxyManager.getActiveJavaNetProxy() ?: return null
             val url = URL(urlString)
             connection = (url.openConnection(proxy) as HttpURLConnection).apply {
                 doInput = true
@@ -1207,6 +1176,7 @@ class MediaPlaybackService : Service() {
             try { connection?.disconnect() } catch (e: Exception) { }
         }
     }
+
 
     /**
      * Down-scales the downloaded thumbnail and center-crops it to a square: the media
