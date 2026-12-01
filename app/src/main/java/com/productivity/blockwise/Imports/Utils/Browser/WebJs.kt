@@ -35,7 +35,7 @@ fun WebController.backgroundAudio() {
                 m = WebMedia(it)
 
                 m?.let {
-                    media.update(
+                    web.media.update(
                         title = it.title,
                         artist = it.artist,
                         playing = true
