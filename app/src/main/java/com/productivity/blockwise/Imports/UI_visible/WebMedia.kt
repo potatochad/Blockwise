@@ -137,6 +137,18 @@ class WebMediaNotification(
     }
 
     fun show() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel = NotificationChannel(
+                "wind_media",
+                "Media playback",
+                NotificationManager.IMPORTANCE_LOW
+            )
+
+            context.getSystemService(NotificationManager::class.java)
+                .createNotificationChannel(channel)
+        }
+
+        
         val playIntent =
             MediaButtonReceiver.buildMediaButtonPendingIntent(
                 context,
