@@ -69,7 +69,7 @@ object MediaSessionManager {
     private val _currentPlaybackRate = mStateFlow(1f)
     val currentPlaybackRate = _currentPlaybackRate.asStateFlow()
 
-    private val _controlActions = mSharedFlow<MediaControlAction>(extraBufferCapacity = 16)
+    private val _controlActions = MutableSharedFlow<MediaControlAction>(extraBufferCapacity = 16)
     val controlActions = _controlActions.asSharedFlow()
 
     // Strong/weak registry of WebViews per tabId so background commands can be directly dispatched
