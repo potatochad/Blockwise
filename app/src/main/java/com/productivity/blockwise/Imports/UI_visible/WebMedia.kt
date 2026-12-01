@@ -19,6 +19,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import android.webkit.WebView
+import java.lang.ref.WeakReference
+
 
 data class BrowserMediaMetadata(
     val title: Str,
@@ -70,16 +73,16 @@ object MediaSessionManager {
     val controlActions = _controlActions.asSharedFlow()
 
     // Strong/weak registry of WebViews per tabId so background commands can be directly dispatched
-    private val webViewRegistry = java.util.concurrent.ConcurrentHashMap<Str, java.lang.ref.WeakReference<android.webkit.WebView>>()
+    private val webViewRegistry = java.util.concurrent.ConcurrentHashMap<Str, WeakReference<WebView>>()
 
     @Volatile
     private var isServiceActive = no
 
-    fun registerWebView(tabId: Str, webView: android.webkit.WebView) {
-        webViewRegistry[tabId] = java.lang.ref.WeakReference(webView)
+    fun registerWebView(tabId: Str, webView: WebView) {
+        webViewRegistry[tabId] = WeakReference(webView)
     }
 
-    fun unregisterWebView(tabId: String) {
+    fun unregisterWebView(tabId: Str) {
         webViewRegistry.remove(tabId)
     }
 
