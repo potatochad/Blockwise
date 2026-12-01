@@ -38,6 +38,10 @@ import java.io.*
 import android.webkit.*
 import androidx.compose.ui.text.*
 import android.os.Looper
+import kotlinx.coroutines.flow.MutableStateFlow
+
+
+fun <T> mStateFlow(value: T) = MutableStateFlow(value)
 
 fun AndroidSettings(action: Str) {
     startActivity(
