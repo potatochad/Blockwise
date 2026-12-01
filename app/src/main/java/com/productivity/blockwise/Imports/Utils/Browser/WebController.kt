@@ -17,10 +17,8 @@ import android.util.Log
 class WebController(
     ctx: Context //!NEEDS ONLY LOCAL CONTEXT
 ): WebEngine(ctx) {  
-	val media = WebMediaNotification()
-	
 	init {
-		media.connect(webView)
+		
 		//should run first
 		onPageCommitVisible {
 			webView.importsJS()
