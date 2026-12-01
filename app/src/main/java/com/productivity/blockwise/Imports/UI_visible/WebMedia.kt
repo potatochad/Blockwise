@@ -15,10 +15,10 @@ import android.support.v4.media.session.PlaybackStateCompat
 import android.support.v4.media.MediaMetadataCompat
 
 class WebMediaNotification(
-    val context: Context,
     val id: Int = 100,
-    val icon: Int
+    val icon: Int = myAppRes
 ) {
+    val context: Context = App
     var webView: WebView? = null
         private set
 
