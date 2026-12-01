@@ -17,6 +17,7 @@ class WebController(
     ctx: Context //!NEEDS ONLY LOCAL CONTEXT
 ): WebEngine(ctx) {  
 	init {
+		media.connect(webView)
 		//should run first
 		onPageCommitVisible {
 			webView.importsJS()
@@ -62,6 +63,8 @@ class WebController(
 			}
 		)
 	}
+
+	val media = WebMediaNotification()
    
 	val web: WebView?
         get() = webView
