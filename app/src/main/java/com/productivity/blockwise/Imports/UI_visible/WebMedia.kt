@@ -1,3 +1,9 @@
+//‼️‼️‼️RULES:
+//DONT SAVE ANY NOTIFI VALUE IN A GLOBAL VAR
+//Call create channels when building notifi
+
+
+package com.productivity.blockwise.Imports.UI_visible
 
 import android.content.Context
 import android.webkit.WebView
