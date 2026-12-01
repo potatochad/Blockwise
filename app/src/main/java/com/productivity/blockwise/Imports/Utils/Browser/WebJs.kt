@@ -35,11 +35,13 @@ fun WebController.backgroundAudio() {
                 m = WebMedia(it)
 
                 m?.let {
+                    /*
                     web.media.update(
                         title = it.title,
                         artist = it.artist,
                         playing = true
                     )
+                    */
                 }
             }
         }
