@@ -52,6 +52,14 @@ fun LazyMediaController.onConnected(
 
 
 
+fun LazyMediaController.disconnect() {
+    waitDo?.let(MediaController::releaseFuture)
+    media = null
+    waitDo = null
+}
+
+
+
 fun setMediaNotificationItem(player: MediaController, item: MediaItem) {
     if (player.mediaItemCount == 0)
         player.setMediaItem(item)
