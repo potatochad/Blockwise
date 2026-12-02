@@ -64,8 +64,7 @@ class LazyMediaController {
 }
 
 
-
-open class MediaNotificationController() {
+class MediaNotification {
     val controller = LazyMediaController()
     val media get() = controller.media
     protected var waitDo: ListenableFuture<MediaController>? = null
@@ -82,13 +81,6 @@ open class MediaNotificationController() {
         )
     }
 
-    open var title: Str = "Music"
-    open var artist: Str = ""
-    open var text: Str = ""
-    open var image: Uri? = null
-}
-
-class MediaNotification : MediaNotificationController() {
     override var title: Str by batch("Music")
     override var artist: Str by batch("")
     override var text: Str by batch("")
@@ -100,10 +92,7 @@ class MediaNotification : MediaNotificationController() {
 
     fun audio(uri: Str) {
         controller.audio(uri)
-        val uri = controller.media
-    ?.currentMediaItem
-    ?.localConfiguration
-    ?.uri
+        val uri = controller.audio
 
         Vlog("audio: $uri")
     }
