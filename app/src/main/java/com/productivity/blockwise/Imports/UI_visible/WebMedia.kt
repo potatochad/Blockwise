@@ -133,7 +133,7 @@ class LazyMediaController {
 
 open class MediaNotificationController() {
     val controller = LazyMediaController()
-    val media = controller.media
+    val media get() = controller.media
     protected var waitDo: ListenableFuture<MediaController>? = null
    
     protected val batch = LazyBatch(::update)
@@ -164,30 +164,15 @@ class MediaNotification : MediaNotificationController() {
         batch { block() }
     }
 
-    val isConnected: Bool
-        get() = media != null
+    fun audio(uri: Str) {
+        controller.audio(uri)
+        val uri = controller.media
+    ?.currentMediaItem
+    ?.localConfiguration
+    ?.uri
 
-    val isPlaying: Bool
-        get() = media?.isPlaying == true
-
-    val currentPosition: Long
-        get() = media?.currentPosition ?: 0L
-
-    val duration: Long
-        get() = media?.duration ?: 0L
-
-    fun play() = media?.play()
-    fun pause() = media?.pause()
-    fun stop() = media?.stop()
-    fun goTo(x: Long) = media?.seekTo(x)
-    fun volume(x: Float) {
-        media?.volume = x.fromTo(0f, 1f)
+        Vlog("audio: $uri")
     }
-    fun speed(x: Float) = media?.setPlaybackSpeed(x)
-
-
-    fun audio(uri: Str) = controller.audio(uri)
-    fun close() = controller.close()
 }
 
 
