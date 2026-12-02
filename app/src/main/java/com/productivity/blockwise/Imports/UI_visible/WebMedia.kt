@@ -58,26 +58,11 @@ private fun MediaPlayer() = ExoPlayer.Builder(App).build()
 class LazyMediaController {
     var media: MediaController? = null
     
-    var waitDo: ListenableFuture<MediaController>? = null
-
     init {
-        val token = SessionToken(
-            App,
-            ComponentName(App, BackgroundAudio::class.java)
-        )
-
-        waitDo = MediaController.Builder(App, token).buildAsync()
-
-        waitDo?.addListener({
-            media = waitDo?.get()
-        }, MoreExecutors.directExecutor())
+        this.connect()
     }
 
-    fun close() {
-        waitDo?.let(MediaController::releaseFuture)
-        media = null
-        waitDo = null
-    }
+    fun close() = this.disconnect()
     
     fun audio(uri: Str) {
         media?.let {
