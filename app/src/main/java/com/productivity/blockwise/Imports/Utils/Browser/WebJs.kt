@@ -36,8 +36,9 @@ fun WebController.backgroundAudio() {
 
                 m?.let {
                     val notification = MediaNotification()
-                    
-                    notification.audio("https://example.com/music.mp3")
+
+                    notification.audio("https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3")
+                    //notification.audio("https://example.com/music.mp3")
 
                     notification.ui {
                         title = "My Music"
