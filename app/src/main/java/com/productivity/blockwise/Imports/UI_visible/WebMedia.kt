@@ -56,23 +56,11 @@ private class MediaUI(
 private fun MediaPlayer() = ExoPlayer.Builder(App).build()
 
 class LazyMediaController {
+    //auto init using onConnected
     var media: MediaController? = null
-    
-    init {
-        this.onConnected {
-            media = it
-        }
-    }
 
     fun close() = this.disconnect()
-    
-    fun audio(uri: Str) {
-        media?.let {
-            it.setMediaItem(MediaItem.fromUri(uri))
-            it.prepare()
-            it.play()
-        }
-    }
+    fun audio(uri: Str) = this.setAudio(uri)
 }
 
 
