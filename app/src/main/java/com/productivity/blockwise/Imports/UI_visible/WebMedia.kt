@@ -26,22 +26,13 @@ private class MediaUI(
     val text: Str,
     val image: Uri?
 ) {
-    var stop = no
-    init {
     val player = controller?.media ?: run {
         Vlog("No mediaItem")
-        stop = yes
     }
-    val item = player.currentMediaItem ?: run {
-        Vlog("No mediaItem or media")
-        stop = yes
-    }
-    val uri = item.localConfiguration?.uri ?: run {
-        Vlog("No audio, need audio")
-        stop = yes
-    }
+    val item = player.currentMediaItem
+    val uri = item.localConfiguration?.uri
         
-    if (!stop){
+    if (player ==null, item==null, uri==null){
         val item = MediaItem.Builder()
             .setUri(uri)
             .setMediaMetadata(
@@ -58,7 +49,6 @@ private class MediaUI(
             player.setMediaItem(item)
         else
             player.replaceMediaItem(player.currentMediaItemIndex, item)
-    }
     }
 }
 private fun MediaPlayer() = ExoPlayer.Builder(App).build()
