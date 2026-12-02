@@ -26,21 +26,22 @@ private class MediaUI(
     val text: Str,
     val image: Uri?
 ) {
+    val stop = no
     init {
-    val player = controller.media ?: run {
+    val player = controller?.media ?: run {
         Vlog("No mediaItem")
-        return
+        stop = yes
     }
     val item = player.currentMediaItem ?: run {
         Vlog("No mediaItem or media")
-        return
+        stop = yes
     }
     val uri = item.localConfiguration?.uri ?: run {
         Vlog("No audio, need audio")
-        return
+        stop = yes
     }
         
-    init {
+    if (!stop){
         val item = MediaItem.Builder()
             .setUri(uri)
             .setMediaMetadata(
