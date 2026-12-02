@@ -21,9 +21,19 @@ import androidx.media3.common.Player
 
 
 /*
-fun onConnected(block: (MediaController) -> Unit) {
-    val current = media
+fun initializeConnected(): LazyMediaController {
+    return LazyMediaController().also {
+        it.connect()
+    }
+}
 
+fun LazyMediaController.onConnected(block: (MediaController) -> Unit) {
+    val token = SessionToken(
+        App,
+        ComponentName(App, BackgroundAudio::class.java)
+    )
+
+    this.media
     if (current != null) {
         block(current)
         return
@@ -31,6 +41,12 @@ fun onConnected(block: (MediaController) -> Unit) {
 
     waitDo?.addListener({
         media?.let(block)
+    }, MoreExecutors.directExecutor())
+
+    waitDo = MediaController.Builder(App, token).buildAsync()
+
+    waitDo?.addListener({
+        media = waitDo?.get()
     }, MoreExecutors.directExecutor())
 }
 */
