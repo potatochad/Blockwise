@@ -63,7 +63,7 @@ private class MediaUI(
                         .build()
                 )
                 .build()
-            setMediaItem(player, item)
+            setMediaItem(player!!, item!!)
         }
     }
 }
