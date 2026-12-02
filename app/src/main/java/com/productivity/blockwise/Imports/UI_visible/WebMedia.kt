@@ -79,19 +79,10 @@ private class MediaUI(
                         .build()
                 )
                 .build()
-            setMediaItem(player!!, item!!)
+            setMediaNotificationItem(player!!, item!!)
         }
     }
 }
-
-private fun setMediaItem(player: MediaController, item: MediaItem) {
-    if (player.mediaItemCount == 0)
-        player.setMediaItem(item)
-    else
-        player.replaceMediaItem(player.currentMediaItemIndex, item)
-}
-
-
 
 private fun MediaPlayer() = ExoPlayer.Builder(App).build()
 
