@@ -26,7 +26,7 @@ private class MediaUI(
     val text: Str,
     val image: Uri?
 ) {
-    val stop = no
+    var stop = no
     init {
     val player = controller?.media ?: run {
         Vlog("No mediaItem")
