@@ -52,7 +52,7 @@ fun LazyMediaController.onConnected(block: (MediaController) -> Unit) {
 */
 
 
-
+//THIS GETS CALLED A LOT-> ADD A FORCED RUN ONCE
 private class MediaUI(
     val controller: LazyMediaController?,
     val title: Str,
