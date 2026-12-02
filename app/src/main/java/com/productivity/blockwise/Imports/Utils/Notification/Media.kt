@@ -13,3 +13,11 @@ import com.google.common.util.concurrent.MoreExecutors
 import com.google.common.util.concurrent.ListenableFuture
 import android.net.Uri
 import androidx.media3.common.Player
+
+
+fun setMediaNotificationItem(player: MediaController, item: MediaItem) {
+    if (player.mediaItemCount == 0)
+        player.setMediaItem(item)
+    else
+        player.replaceMediaItem(player.currentMediaItemIndex, item)
+}
