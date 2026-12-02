@@ -27,8 +27,8 @@ private class MediaUI(
     val image: Uri?
 ) {
     val player = controller?.media
-    val item = player.currentMediaItem
-    val uri = item.localConfiguration?.uri
+    val item = player?.currentMediaItem
+    val uri = item?.localConfiguration?.uri
 
     init {
         if (player == null || item == null || uri == null) {
