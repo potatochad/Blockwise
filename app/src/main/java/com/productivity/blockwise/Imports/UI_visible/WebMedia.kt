@@ -20,6 +20,22 @@ import android.net.Uri
 import androidx.media3.common.Player
 
 
+/*
+fun onConnected(block: (MediaController) -> Unit) {
+    val current = media
+
+    if (current != null) {
+        block(current)
+        return
+    }
+
+    waitDo?.addListener({
+        media?.let(block)
+    }, MoreExecutors.directExecutor())
+}
+*/
+
+
 
 private class MediaUI(
     val controller: LazyMediaController?,
