@@ -29,7 +29,7 @@ private class MediaUI(
     val image: Uri?
 ) {
     val media = controller?.media
-    val item = player?.currentMediaItem
+    val item = media?.currentMediaItem
     val uri = media?.audio
 
     init {
