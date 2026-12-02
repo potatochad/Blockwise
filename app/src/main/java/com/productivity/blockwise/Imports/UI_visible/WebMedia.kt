@@ -57,7 +57,6 @@ private fun MediaPlayer() = ExoPlayer.Builder(App).build()
 
 class LazyMediaController {
     var media: MediaController? = null
-        private set
     
     var waitDo: ListenableFuture<MediaController>? = null
 
