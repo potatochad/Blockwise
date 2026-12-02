@@ -18,38 +18,7 @@ import com.google.common.util.concurrent.MoreExecutors
 import com.google.common.util.concurrent.ListenableFuture
 import android.net.Uri
 import androidx.media3.common.Player
-
-
-/*
-fun initializeConnected(): LazyMediaController {
-    return LazyMediaController().also {
-        it.connect()
-    }
-}
-
-fun LazyMediaController.onConnected(block: (MediaController) -> Unit) {
-    val token = SessionToken(
-        App,
-        ComponentName(App, BackgroundAudio::class.java)
-    )
-
-    this.media
-    if (current != null) {
-        block(current)
-        return
-    }
-
-    waitDo?.addListener({
-        media?.let(block)
-    }, MoreExecutors.directExecutor())
-
-    waitDo = MediaController.Builder(App, token).buildAsync()
-
-    waitDo?.addListener({
-        media = waitDo?.get()
-    }, MoreExecutors.directExecutor())
-}
-*/
+import com.productivity.blockwise.Imports.Utils.Notification.*
 
 
 //THIS GETS CALLED A LOT-> ADD A FORCED RUN ONCE
