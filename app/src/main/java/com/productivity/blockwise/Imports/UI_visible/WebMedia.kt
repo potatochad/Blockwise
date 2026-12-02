@@ -20,13 +20,25 @@ import android.net.Uri
 import androidx.media3.common.Player
 
 private class MediaUI(
-    val player: Player,//accepts oddly media item
-    val uri: Uri,
+    val controller: LazyMediaController?,
     val title: Str,
     val artist: Str,
     val text: Str,
     val image: Uri?
 ) {
+    val player = controller.media ?: run {
+        Vlog("No mediaItem")
+        return
+    }
+    val item = player.currentMediaItem ?: run {
+        Vlog("No mediaItem or media")
+        return
+    }
+    val uri = item.localConfiguration?.uri ?: run {
+        Vlog("No audio, need audio")
+        return
+    }
+        
     init {
         val item = MediaItem.Builder()
             .setUri(uri)
@@ -86,27 +98,15 @@ class LazyMediaController {
 
 open class MediaNotificationController() {
     val controller = LazyMediaController()
-    val media get() = controller.media
     protected var waitDo: ListenableFuture<MediaController>? = null
    
     protected val batch = LazyBatch(::update)
 
     protected open fun update() {
-        val item = media?.currentMediaItem ?: run {
-            Vlog("No mediaItem or media")
-            return
-        }
-
-        val uri = item.localConfiguration?.uri ?: run {
-            Vlog("No audio, need audio")
-            return
-        }
-        
         MediaUI(
-            media!!,
-            uri,
-            title,
-            artist,
+            controller, 
+            title, 
+            artist, 
             text,
             image
         )
@@ -117,8 +117,6 @@ open class MediaNotificationController() {
     open var text: Str = ""
     open var image: Uri? = null
 }
-
-
 
 class MediaNotification : MediaNotificationController() {
     override var title: Str by batch("Music")
