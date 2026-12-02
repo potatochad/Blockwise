@@ -4,6 +4,10 @@ import com.productivity.blockwise.*
 
 
 
+fun isNull(vararg values: Any?): Bool {
+    return values.any { it == null }
+}
+
 
 fun isString(clazz: Class<*>) =
     clazz == String::class.java
