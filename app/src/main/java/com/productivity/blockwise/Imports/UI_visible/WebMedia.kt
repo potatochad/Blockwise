@@ -52,7 +52,7 @@ private class MediaUI(
     }
 }
 
-private fun setMediaItem(player: Player, item: MediaItem) {
+private fun setMediaItem(player: MediaController, item: MediaItem) {
     if (player.mediaItemCount == 0)
         player.setMediaItem(item)
     else
