@@ -19,6 +19,8 @@ import com.google.common.util.concurrent.ListenableFuture
 import android.net.Uri
 import androidx.media3.common.Player
 
+
+
 private class MediaUI(
     val controller: LazyMediaController?,
     val title: Str,
@@ -34,25 +36,31 @@ private class MediaUI(
         if (isNull(player, item, uri)) {
             Vlog("No mediaItem or audio")
         } else {
-        val item = MediaItem.Builder()
-            .setUri(uri)
-            .setMediaMetadata(
-                MediaMetadata.Builder()
-                    .setTitle(title)
-                    .setArtist(artist)
-                    .setDisplayTitle(text)
-                    .setArtworkUri(image)
-                    .build()
-            )
-            .build()
-
-        if (player.mediaItemCount == 0)
-            player.setMediaItem(item)
-        else
-            player.replaceMediaItem(player.currentMediaItemIndex, item)
-    }
+            val item = MediaItem.Builder()
+                .setUri(uri)
+                .setMediaMetadata(
+                    MediaMetadata.Builder()
+                        .setTitle(title)
+                        .setArtist(artist)
+                        .setDisplayTitle(text)
+                        .setArtworkUri(image)
+                        .build()
+                )
+                .build()
+            setMediaItem(player, item)
+        }
     }
 }
+
+private fun setMediaItem(player: Player, item: MediaItem) {
+    if (player.mediaItemCount == 0)
+        player.setMediaItem(item)
+    else
+        player.replaceMediaItem(player.currentMediaItemIndex, item)
+}
+
+
+
 private fun MediaPlayer() = ExoPlayer.Builder(App).build()
 
 class LazyMediaController {
