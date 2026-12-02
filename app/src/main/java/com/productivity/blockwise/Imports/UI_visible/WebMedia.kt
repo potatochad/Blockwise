@@ -2,7 +2,6 @@
 //DONT SAVE ANY NOTIFI VALUE IN A GLOBAL VAR
 //Call create channels when building notifi
 
-
 package com.productivity.blockwise.Imports.UI_visible
 
 import com.productivity.blockwise.Imports.Utils.Log.*
@@ -29,12 +28,12 @@ private class MediaUI(
     val text: Str,
     val image: Uri?
 ) {
-    val player = controller?.media
+    val media = controller?.media
     val item = player?.currentMediaItem
-    val uri = item?.localConfiguration?.uri
+    val uri = media?.audio
 
     init {
-        if (isNull(player, item, uri)) {
+        if (isNull(media, item, uri)) {
             Vlog("No mediaItem or audio, audio: [$uri] ")
         } else {
             val item = MediaItem.Builder()
@@ -48,7 +47,7 @@ private class MediaUI(
                         .build()
                 )
                 .build()
-            setMediaNotificationItem(player!!, item!!)
+            setMediaNotificationItem(media!!, item!!)
         }
     }
 }
