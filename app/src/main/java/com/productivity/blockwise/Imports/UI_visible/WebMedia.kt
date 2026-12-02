@@ -59,7 +59,9 @@ class LazyMediaController {
     var media: MediaController? = null
     
     init {
-        this.connect()
+        this.onConnected {
+            media = it
+        }
     }
 
     fun close() = this.disconnect()
