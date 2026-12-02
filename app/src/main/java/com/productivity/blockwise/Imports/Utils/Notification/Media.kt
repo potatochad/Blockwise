@@ -68,6 +68,18 @@ fun LazyMediaController.setAudio(uri: Str) {
 }
 
 
+val LazyMediaController.audio: Uri?
+    get() = this.media
+        ?.currentMediaItem
+        ?.localConfiguration
+        ?.uri
+
+val MediaController.audio: Uri?
+    get() = this.currentMediaItem
+        ?.localConfiguration
+        ?.uri
+
+
 
 
 fun setMediaNotificationItem(player: MediaController, item: MediaItem) {
