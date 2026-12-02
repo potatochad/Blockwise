@@ -50,7 +50,7 @@ private class MediaUI(
 
     init {
         if (isNull(player, item, uri)) {
-            Vlog("No mediaItem or audio")
+            Vlog("No mediaItem or audio, audio: [$uri] ")
         } else {
             val item = MediaItem.Builder()
                 .setUri(uri)
