@@ -35,6 +35,15 @@ fun WebController.backgroundAudio() {
                 m = WebMedia(it)
 
                 m?.let {
+                    val notification = MediaNotification()
+                    
+                    notification.audio("https://example.com/music.mp3")
+
+                    notification.ui {
+                        title = "My Music"
+                        artist = "Some Artist"
+                        text = "Playing something"
+                    }
                     /*
                     web.media.update(
                         title = it.title,
