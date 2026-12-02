@@ -31,7 +31,7 @@ private class MediaUI(
     val uri = item?.localConfiguration?.uri
 
     init {
-        if (player == null || item == null || uri == null) {
+        if (isNull(player, item, uri)) {
             Vlog("No mediaItem or audio")
         } else {
         val item = MediaItem.Builder()
