@@ -52,10 +52,19 @@ fun LazyMediaController.onConnected(
     }, MoreExecutors.directExecutor())
 }
 
+
 fun LazyMediaController.disconnect() {
     this.waitDo?.let(MediaController::releaseFuture)
     this.media = null
     this.waitDo = null
+}
+
+
+fun LazyMediaController.setAudio(uri: Str) {
+    this.onConnected {
+        it.setMediaItem(MediaItem.fromUri(uri))
+        it.prepare()
+    }
 }
 
 
