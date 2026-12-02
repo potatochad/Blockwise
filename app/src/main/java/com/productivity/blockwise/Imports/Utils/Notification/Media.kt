@@ -17,18 +17,20 @@ import com.productivity.blockwise.Imports.UI_visible.*
 
 
 
-fun LazyMediaController.connect() {
-    if (media != null || waitDo != null) return
 
-    val token = SessionToken(App,
+fun LazyMediaController.connect() {
+    if (this.media != null || this.waitDo != null) return
+
+    val token = SessionToken(
+        App,
         ComponentName(App, BackgroundAudio::class.java)
     )
 
-    waitDo = MediaController.Builder(App, token).buildAsync()
+    this.waitDo = MediaController.Builder(App, token).buildAsync()
 
-    waitDo?.addListener({
+    this.waitDo?.addListener({
         try {
-            media = waitDo?.get()
+            this.media = this.waitDo?.get()
         } catch (e: Exception) {
             Vlog("Media connection failed: ${e.message}")
         }
@@ -38,25 +40,24 @@ fun LazyMediaController.connect() {
 fun LazyMediaController.onConnected(
     block: Do_<MediaController>
 ) {
-    media?.let {
+    this.media?.let {
         block(it)
         return
     }
 
-    connect()
+    this.connect()
 
-    waitDo?.addListener({
-        media?.let(block)
+    this.waitDo?.addListener({
+        this.media?.let(block)
     }, MoreExecutors.directExecutor())
 }
 
-
-
 fun LazyMediaController.disconnect() {
-    waitDo?.let(MediaController::releaseFuture)
-    media = null
-    waitDo = null
+    this.waitDo?.let(MediaController::releaseFuture)
+    this.media = null
+    this.waitDo = null
 }
+
 
 
 
