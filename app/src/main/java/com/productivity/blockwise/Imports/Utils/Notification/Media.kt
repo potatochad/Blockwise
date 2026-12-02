@@ -15,6 +15,42 @@ import android.net.Uri
 import androidx.media3.common.Player
 
 
+
+fun LazyMediaController.connect() {
+    if (media != null || waitDo != null) return
+
+    val token = SessionToken(App,
+        ComponentName(App, BackgroundAudio::class.java)
+    )
+
+    waitDo = MediaController.Builder(App, token).buildAsync()
+
+    waitDo?.addListener({
+        try {
+            media = waitDo?.get()
+        } catch (e: Exception) {
+            Vlog("Media connection failed: ${e.message}")
+        }
+    }, MoreExecutors.directExecutor())
+}
+
+fun LazyMediaController.onConnected(
+    block: Do_<MediaController>
+) {
+    media?.let {
+        block(it)
+        return
+    }
+
+    connect()
+
+    waitDo?.addListener({
+        media?.let(block)
+    }, MoreExecutors.directExecutor())
+}
+
+
+
 fun setMediaNotificationItem(player: MediaController, item: MediaItem) {
     if (player.mediaItemCount == 0)
         player.setMediaItem(item)
