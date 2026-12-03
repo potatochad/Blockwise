@@ -59,10 +59,13 @@ private class MediaUI(
 
 private fun MediaPlayer() = ExoPlayer.Builder(App).build()
 
+//if getting weird nulls and similar, might need to call onConnected.
 class LazyMediaController {
     //use onConnected when using it
     var media: MediaController? = null
     var waitDo: ListenableFuture<MediaController>? = null
+
+    init { connect() }
 
     fun close() = this.disconnect()
     fun audio(uri: Str) = this.setAudio(uri)
@@ -75,14 +78,14 @@ class MediaNotification {
     val batch = LazyBatch(::update)
 
     fun update() {
-        onConnected
-        MediaUI(
-            controller, 
-            title, 
-            artist, 
-            text,
-            image
-        )
+        controller.onConnected {
+            MediaUI(controller, 
+                title, 
+                artist, 
+                text,
+                image
+            )
+        }
     }
 
     var title: Str by batch("Music")
