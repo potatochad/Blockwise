@@ -18,6 +18,7 @@ class LazyBatch(
     val update: Do,
     val delay: Long = 50
 ) {
+	private val actions = linkedSetOf<Do>()
     private val actions = linkedMapOf<Any, Do>()
     private var depth = 0
     private var job: Job? = null
