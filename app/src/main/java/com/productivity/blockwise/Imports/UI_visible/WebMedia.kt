@@ -59,13 +59,13 @@ private class MediaUI(
 
 private fun MediaPlayer() = ExoPlayer.Builder(App).build()
 
-//if getting weird nulls and similar, might need to call onConnected.
 class LazyMediaController {
+    //if getting weird nulls and similar, might need to call onConnected.
     //use onConnected when using it
     var media: MediaController? = null
     var waitDo: ListenableFuture<MediaController>? = null
 
-    init { connect() }
+    init { this.connect() }
 
     fun close() = this.disconnect()
     fun audio(uri: Str) = this.setAudio(uri)
