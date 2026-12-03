@@ -67,11 +67,9 @@ class LazyMediaController {
 class MediaNotification {
     val controller = LazyMediaController()
     val media get() = controller.media
-    protected var waitDo: ListenableFuture<MediaController>? = null
-   
-    protected val batch = LazyBatch(::update)
+    val batch = LazyBatch(::update)
 
-    protected open fun update() {
+    fun update() {
         MediaUI(
             controller, 
             title, 
