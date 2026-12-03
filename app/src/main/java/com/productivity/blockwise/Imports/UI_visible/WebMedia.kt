@@ -41,17 +41,10 @@ private class MediaUI(
                  """)
         } else {
             Vlog("PLAYING MEDIA, audio: $uri")
-            val item = MediaItem.Builder()
-                .setUri(uri)
-                .setMediaMetadata(
-                    MediaMetadata.Builder()
-                        .setTitle(title)
-                        .setArtist(artist)
-                        .setDisplayTitle(text)
-                        .setArtworkUri(image)
-                        .build()
-                )
-                .build()
+            val item = BuildMediaNotificationItem(
+                uri, title, artist, text, image
+            )
+            
             setMediaNotificationItem(media!!, item!!)
         }
     }
