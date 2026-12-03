@@ -75,6 +75,7 @@ class MediaNotification {
     val batch = LazyBatch(::update)
 
     fun update() {
+        onConnected
         MediaUI(
             controller, 
             title, 
