@@ -34,7 +34,11 @@ private class MediaUI(
 
     init {
         if (isNull(media, item, uri)) {
-            Vlog("No mediaItem or audio, audio: [$uri] ")
+            Vlog("""
+            Connected: ${media != null}
+            Item: ${item != null}
+            Audio: $uri
+                 """)
         } else {
             Vlog("PLAYING MEDIA, audio: $uri")
             val item = MediaItem.Builder()
