@@ -85,12 +85,7 @@ class MediaNotification {
         batch { block() }
     }
 
-    fun audio(uri: Str) {
-        controller.audio(uri)
-        val uri = controller.audio
-
-        Vlog("audio: $uri")
-    }
+    fun audio(uri: Str) = controller.audio(uri)
 }
 
 
