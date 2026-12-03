@@ -34,15 +34,10 @@ private class MediaUI(
 
     init {
         if (isNull(media, item, uri)) {
-            Vlog("""
-            Connected: ${media != null}
-            Item: ${item != null}
-            Audio: $uri
-                 """)
+            Vlog("Connected: ${media != null}, Item: ${item != null}, Audio: $uri")
         } else {
-            Vlog("PLAYING MEDIA, audio: $uri")
             val item = BuildMediaNotificationItem(
-                uri, title, artist, text, image
+                uri!!, title, artist, text, image
             )
             
             setMediaNotificationItem(media!!, item!!)
