@@ -81,10 +81,10 @@ class MediaNotification {
         )
     }
 
-    override var title: Str by batch("Music")
-    override var artist: Str by batch("")
-    override var text: Str by batch("")
-    override var image: Uri? by batch(null)
+    var title: Str by batch("Music")
+    var artist: Str by batch("")
+    var text: Str by batch("")
+    var image: Uri? by batch(null)
 
     fun ui(block: MediaNotification.() -> Unit) {
         batch { block() }
