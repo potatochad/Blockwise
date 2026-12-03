@@ -80,6 +80,24 @@ val MediaController.audio: Uri?
         ?.uri
 
 
+fun BuildMediaNotificationItem(
+    uri: Uri,
+    title: Str,
+    artist: Str,
+    text: Str,
+    image: Uri?
+) = MediaItem.Builder()
+    .setUri(uri)
+    .setMediaMetadata(
+        MediaMetadata.Builder()
+            .setTitle(title)
+            .setArtist(artist)
+            .setDisplayTitle(text)
+            .setArtworkUri(image)
+            .build()
+    )
+    .build()
+
 
 
 fun setMediaNotificationItem(player: MediaController, item: MediaItem) {
