@@ -19,8 +19,7 @@ class LazyBatch(
     val delay: Long = 50
 ) {
 	private val actions = linkedSetOf<Do>()
-    private val actions = linkedMapOf<Any, Do>()
-    private var depth = 0
+	private var depth = 0
     private var job: Job? = null
 
     operator fun invoke(block: Do) {
@@ -35,7 +34,7 @@ class LazyBatch(
     operator fun <T> invoke(value: T, Do: Do? = null) =
         By(value).onSet { _, id, _ ->
 			MainThreadOnly()
-            actions[id] = Do ?: update
+			actions += Do ?: update
             if (depth == 0) schedule()
         }
 
@@ -51,7 +50,7 @@ class LazyBatch(
     private fun flush() {
 		MainThreadOnly()
         job?.cancel()
-        val pending = actions.values.toList()
+		val pending = actions.toList()
         actions.clear()
         pending.forEach { it() }
     }
