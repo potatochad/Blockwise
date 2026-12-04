@@ -51,6 +51,9 @@ class BrowserMediaNotification(
     fun close() {
         session.close()
     }
+    fun pageLoaded() {
+        this.session.pageLoaded()
+    }
 }
 
 
