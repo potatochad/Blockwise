@@ -43,14 +43,6 @@ class BrowserMediaNotification(
         )
     }
 
-    fun play() = session.play()
-    fun pause() = session.pause()
-    fun toggle() = session.toggle()
-    fun seekTo(position: Long) = session.seekTo(position)
-
-    fun close() {
-        session.close()
-    }
     fun pageLoaded() {
         this.session.pageLoaded()
     }
