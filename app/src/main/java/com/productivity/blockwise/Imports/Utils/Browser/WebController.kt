@@ -25,6 +25,7 @@ class WebController(
 			this.backgroundAudio()
 		}
 		onPageFinished {
+			browserNotification.pageLoaded()
 			webView.gray(90f)
 			swipeRefresh.isRefreshing = no
 		}
@@ -67,6 +68,8 @@ class WebController(
    
 	val web: WebView?
         get() = webView
+
+	val browserNotification = BrowserMediaNotification(web)
 
     fun blockImages(Do: () -> Bool = { yes }) {
         shouldInterceptRequest { request ->
