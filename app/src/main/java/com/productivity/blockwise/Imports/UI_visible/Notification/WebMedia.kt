@@ -44,7 +44,7 @@ class BrowserMediaNotification(
     }
 
     fun pageLoaded() {
-        this.session.pageLoaded()
+        session.pageLoaded()
     }
 }
 
