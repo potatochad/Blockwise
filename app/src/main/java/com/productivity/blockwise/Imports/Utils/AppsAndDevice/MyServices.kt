@@ -11,19 +11,9 @@ import com.productivity.blockwise.Imports.UI_visible.*
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
+import com.productivity.blockwise.Imports.UI_visible.Notification.*
 
-/*
-fun testBackgroundAudio() {
-    val media = MediaNotification()
 
-    media.audio("https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3")
-
-    media.UI(
-        title = "Wind Audio Test",
-        artist = "Wind"
-    )
-}
-*/
 
 class BackgroundAudio : MediaSessionService() {
     private var mediaSession: MediaSession? = null
