@@ -1,5 +1,5 @@
 name: GoToCommit     
-
+ 
 # Only activates when you commit this file
 on:
   push:
@@ -24,7 +24,7 @@ jobs:
         shell: bash
         run: |
           source .github/workflows/Imports/Git/Commit.sh
-          GoToCommit "1720f3b" 
+          GoToCommit "47cbd58" 
 
 
 
