@@ -45,7 +45,6 @@ private class MediaUI(
     }
 }
 
-private fun MediaPlayer() = ExoPlayer.Builder(App).build()
 
 class LazyMediaController {
     //if getting weird nulls and similar, might need to call onConnected.
