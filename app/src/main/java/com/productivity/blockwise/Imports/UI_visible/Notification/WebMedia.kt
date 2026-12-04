@@ -13,7 +13,7 @@ import android.support.v4.media.session.MediaSessionCompat
 import android.support.v4.media.MediaMetadataCompat
 import android.support.v4.media.session.PlaybackStateCompat
 import com.productivity.blockwise.Imports.Utils.*
-
+import com.productivity.blockwise.Imports.UI_visible.*
 
 // ============================================================
 // BROWSER MEDIA NOTIFICATION
