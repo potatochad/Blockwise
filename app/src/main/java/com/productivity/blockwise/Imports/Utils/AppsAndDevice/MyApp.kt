@@ -33,12 +33,6 @@ fun CloseMyApp() {
 }
 
 
-enum class WindErrors {
-    UVST//UNSUPPORTED_VAR_SAVE_TYPE
-}
-
-
-
 //!!difficult to use ON PURPOSE. Activity should be used only when necessary
 //*component activity, same as activity, just more UI features*
 object AppActivity {
@@ -62,10 +56,10 @@ var AppLazyH by mState(0.dp)
 var AppDensity by mState(0f)
 val AppPkg = "com.productivity.blockwise"
 
-//compose scope (lives as long as compose: not recommended)
+//lives as long as compose: not recommended
 lateinit var scope: CoroutineScope
 
-//app scope (default)
+//app scope (default), main thread
 lateinit var appScope: CoroutineScope
 
 lateinit var appNonUIScope: CoroutineScope
