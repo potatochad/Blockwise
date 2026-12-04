@@ -14,6 +14,8 @@ import android.support.v4.media.MediaMetadataCompat
 import android.support.v4.media.session.PlaybackStateCompat
 import com.productivity.blockwise.Imports.Utils.*
 import com.productivity.blockwise.Imports.UI_visible.*
+import com.productivity.blockwise.Imports.Utils.AppsAndDevice.*
+
 
 // ============================================================
 // BROWSER MEDIA NOTIFICATION
@@ -56,8 +58,6 @@ class BrowserMediaNotification(
 class BrowserMediaSession(
     val web: WebView
 ) {
-    private val handler = Handler(Looper.getMainLooper())
-
     private var session: MediaSessionCompat? = null
     private var position = 0L
     private var duration = 0L
@@ -66,8 +66,8 @@ class BrowserMediaSession(
     private val bridge = object {
 
         @JavascriptInterface
-        fun state(value: Boolean) {
-            handler.post {
+        fun state(value: Bool) {
+            appScope {
                 playing = value
                 updateState()
             }
@@ -75,7 +75,7 @@ class BrowserMediaSession(
 
         @JavascriptInterface
         fun progress(position: Double, duration: Double) {
-            handler.post {
+            appScope {
                 this@BrowserMediaSession.progress(
                     position.toLong(),
                     duration.toLong()
