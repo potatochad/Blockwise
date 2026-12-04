@@ -57,6 +57,11 @@ class LazyBatch(
 }
 
 
+operator fun CoroutineScope.invoke(
+    block: suspend CoroutineScope.() -> Unit
+) = launch(block = block)
+
+
 
 fun RunJs(script: Str): Any? {
     val ctx = Context.enter()
