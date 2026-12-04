@@ -50,13 +50,12 @@ class BrowserMediaNotification(
 class BrowserMediaSession(
     val web: WebView
 ) {
-    private var session: MediaSessionCompat? = null
-    private var position = 0L
-    private var duration = 0L
-    private var playing = false
+    var session: MediaSessionCompat? = null
+    var position = 0L
+    var duration = 0L
+    var playing = no
 
-    private val bridge = object {
-
+    val bridge = object {
         @JavascriptInterface
         fun state(value: Bool) {
             appScope {
@@ -81,25 +80,18 @@ class BrowserMediaSession(
         this.connect()
     }
 
-    private fun connect() {
-        val session = MediaSessionCompat(
-            web.context,
+    fun connect() {
+        val session = MediaSessionCompat(App,
             "BlockwiseBrowser"
         )
 
         session.setCallback(object : MediaSessionCompat.Callback() {
-
             override fun onPlay() = play()
-
             override fun onPause() = pause()
-
             override fun onStop() = close()
-
             override fun onSeekTo(pos: Long) = seekTo(pos)
-
             override fun onFastForward() =
                 seekTo(position + 10_000L)
-
             override fun onRewind() =
                 seekTo(position - 10_000L)
         })
