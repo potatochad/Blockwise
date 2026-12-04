@@ -19,7 +19,7 @@ import com.google.common.util.concurrent.MoreExecutors
 import com.google.common.util.concurrent.ListenableFuture
 import android.net.Uri
 import androidx.media3.common.Player
-
+import com.productivity.blockwise.Imports.UI_visible.*
 
 //! ONLY use this for notifications
 //it has id manager and can be easily messed up
