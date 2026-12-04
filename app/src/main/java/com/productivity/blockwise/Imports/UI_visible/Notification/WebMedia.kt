@@ -17,10 +17,6 @@ import com.productivity.blockwise.Imports.UI_visible.*
 import com.productivity.blockwise.Imports.Utils.AppsAndDevice.*
 
 
-// ============================================================
-// BROWSER MEDIA NOTIFICATION
-// ============================================================
-
 class BrowserMediaNotification(
     val web: WebView
 ) {
@@ -50,10 +46,6 @@ class BrowserMediaNotification(
     }
 }
 
-
-// ============================================================
-// BROWSER MEDIA SESSION
-// ============================================================
 
 class BrowserMediaSession(
     val web: WebView
