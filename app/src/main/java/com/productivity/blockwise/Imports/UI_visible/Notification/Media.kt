@@ -18,7 +18,7 @@ import com.google.common.util.concurrent.ListenableFuture
 import android.net.Uri
 import androidx.media3.common.Player
 import com.productivity.blockwise.Imports.Utils.Notification.*
-
+import com.productivity.blockwise.Imports.UI_visible.*
 
 //THIS GETS CALLED A LOT-> ADD A FORCED RUN ONCE
 private class MediaUI(
