@@ -35,6 +35,7 @@ fun WebController.backgroundAudio() {
                 m = WebMedia(it)
 
                 m?.let {
+                    /*
                     val notification = MediaNotification()
 
                     notification.audio("https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3")
@@ -45,6 +46,7 @@ fun WebController.backgroundAudio() {
                         artist = "Some Artist"
                         text = "Playing something"
                     }
+                    */
                     /*
                     web.media.update(
                         title = it.title,
