@@ -2,7 +2,7 @@
 //DONT SAVE ANY NOTIFI VALUE IN A GLOBAL VAR
 //Call create channels when building notifi
 
-package com.productivity.blockwise.Imports.UI_visible
+package com.productivity.blockwise.Imports.UI_visible.Notification
 
 import com.productivity.blockwise.Imports.Utils.Log.*
 import com.productivity.blockwise.Imports.Utils.AppsAndDevice.*
