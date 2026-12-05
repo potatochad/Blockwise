@@ -15,8 +15,112 @@ import android.support.v4.media.session.PlaybackStateCompat
 import com.productivity.blockwise.Imports.Utils.*
 import com.productivity.blockwise.Imports.UI_visible.*
 import com.productivity.blockwise.Imports.Utils.AppsAndDevice.*
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import org.json.JSONObject
 
-//✴️✴️import com.cakker.lxplayer.playback.PlaybackBridge
+
+data class SongMedia(
+    val title: Str = "",
+    val artist: Str = "",
+    val album: Str = "",
+    val artwork: Str = "",
+    val durationSec: Long = 0,
+    val positionSec: Long = 0,
+)
+
+data class PlaybackState(
+    val song: SongMedia = SongMedia(),
+    val isPlaying: Bool = no,
+    val durationSec: Long = 0,
+    val positionSec: Long = 0,
+)
+
+object PlaybackBridge {
+    private const val TAG = "PlaybackBridge"
+
+    private val _state = MutableStateFlow(PlaybackState())
+    val state: StateFlow<PlaybackState> = _state.asStateFlow()
+
+    private var lastValidPos: Long = -1
+
+    
+    fun onPlayState(isPlaying: Bool, snapshotJson: Str) {
+        runCatching {
+            val s = parseSnapshot(snapshotJson)
+            val current = _state.value
+
+            if (lastValidPos >= 0 && s.positionSec < lastValidPos - 2) {
+                log("onPlayState: GHOST filtered (pos ${lastValidPos}→${s.positionSec} title='${s.title}'), keeping isPlaying=${current.isPlaying}")
+                return
+            }
+
+            log("onPlayState: isPlaying=$isPlaying title='${s.title}' pos=${s.positionSec} dur=${s.durationSec}")
+            _state.value = current.copy(
+                song = s,
+                isPlaying = isPlaying,
+                durationSec = s.durationSec,
+                positionSec = s.positionSec
+            )
+            lastValidPos = s.positionSec
+        }.onFailure { log("onPlayState parse failed: ${it.message}") }
+    }
+
+    fun onMetadata(snapshotJson: Str) {
+        runCatching {
+            val s = parseSnapshot(snapshotJson)
+            val paused = JSONObject(snapshotJson).optBoolean("paused", true)
+            log("onMetadata: title='${s.title}' artist='${s.artist}' dur=${s.durationSec} paused=$paused")
+           
+            _state.value = _state.value.copy(
+                song = s,
+                isPlaying = !paused,
+                durationSec = s.durationSec,
+                positionSec = s.positionSec
+            )
+            lastValidPos = s.positionSec
+        }.onFailure { log("onMetadata parse failed: ${it.message}") }
+    }
+    
+
+    fun onProgress(positionSec: Long, durationSec: Long) {
+        val current = _state.value
+
+        if (lastValidPos >= 0 && positionSec < lastValidPos - 2) {
+            return
+        }
+
+        val healed = !current.isPlaying && lastValidPos >= 0 && positionSec > lastValidPos
+
+        _state.value = current.copy(
+            positionSec = positionSec,
+            durationSec = durationSec,
+            isPlaying = if (healed) true else current.isPlaying
+        )
+        if (healed) {
+            log("onProgress: HEALING false-pause (pos ${lastValidPos}→${positionSec})")
+        }
+        lastValidPos = positionSec
+    }
+
+    fun onEnded() {
+        _state.value = _state.value.copy(isPlaying = false)
+        lastValidPos = -1
+    }
+
+    private fun parseSnapshot(json: Str): SongMeta = runCatching {
+        val o = JSONObject(json)
+        SongMedia(
+            title = o.optString("title"),
+            artist = o.optString("artist"),
+            album = o.optString("album"),
+            artwork = o.optString("artwork"),
+            durationSec = o.optDouble("duration", 0.0).toLong(),
+            positionSec = o.optDouble("position", 0.0).toLong()
+        )
+    }.getOrDefault(SongMeta())
+}
 
 
 class JsBridge(private val webViewProvider: () -> WebView?) {
