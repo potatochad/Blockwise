@@ -56,7 +56,7 @@ class BrowserMediaNotification(
         }
     }
 
-    fun detectAudio() {
+    fun onPageFinished() {
         web.evaluateJavascript(
             """
             (() => {
