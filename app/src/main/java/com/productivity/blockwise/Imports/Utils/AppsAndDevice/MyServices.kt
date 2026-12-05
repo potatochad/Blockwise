@@ -15,49 +15,30 @@ import com.productivity.blockwise.Imports.UI_visible.Notification.*
 
 
 
-class BackgroundAudio : MediaSessionService() {
+class BackgroundAudio : Service() {
 
     companion object {
-        var mediaSession: MediaSession? = null
+        var session: MediaSessionCompat? = null
     }
-
-    private lateinit var player: BrowserPlayer
 
     override fun onCreate() {
         super.onCreate()
 
-        player = BrowserPlayer(
-    Looper.getMainLooper()
-) { play ->
-    webView.post {
-        webView.evaluateJavascript(
-            if (play) {
-                "window.WindWeb.play()"
-            } else {
-                "window.WindWeb.pause()"
-            },
-            null
-        )
-    }
-		}
-        mediaSession = MediaSession.Builder(
+        session = MediaSessionCompat(
             this,
-            player
-        ).build()
+            "Blockwise"
+        ).apply {
+            isActive = true
+        }
     }
-
-    override fun onGetSession(
-        controllerInfo: MediaSession.ControllerInfo
-    ): MediaSession? = mediaSession
 
     override fun onDestroy() {
-        mediaSession?.release()
-        mediaSession = null
-
-        player.release()
-
+        session?.release()
+        session = null
         super.onDestroy()
     }
+
+    override fun onBind(intent: Intent?): IBinder? = null
 }
 
 
