@@ -18,76 +18,37 @@ import com.productivity.blockwise.Imports.Utils.AppsAndDevice.*
 
 
 
-
 class BrowserMediaNotification(
     val web: WebView
 ) {
-    var session: MediaSessionCompat? = null
+
+    private val session = BackgroundAudio.session
 
     init {
         web.addJavascriptInterface(
             this,
             "BlockwiseMedia"
         )
-
-        connect()
     }
-
-    fun connect() {
-        session = MediaSessionCompat(
-            App,
-            "BlockwiseBrowser"
-        ).apply {
-
-            setCallback(object : MediaSessionCompat.Callback() {
-
-                override fun onPlay() {
-                    web.post {
-                        web.evaluateJavascript(
-                            "document.querySelectorAll('audio,video').forEach(e => e.play())",
-                            null
-                        )
-                    }
-                }
-
-                override fun onPause() {
-                    web.post {
-                        web.evaluateJavascript(
-                            "document.querySelectorAll('audio,video').forEach(e => e.pause())",
-                            null
-                        )
-                    }
-                }
-            })
-
-            isActive = true
-        }
-    }
-
-    // JavaScript -> Kotlin
 
     @JavascriptInterface
-    fun update(title: String, artist: String, playing: Boolean) {
+    fun update(title: String, playing: Boolean) {
         web.post {
-            val current = session ?: return@post
-
-            current.setMetadata(
+            session?.setMetadata(
                 MediaMetadataCompat.Builder()
-                    .putString(MediaMetadataCompat.METADATA_KEY_TITLE, title)
-                    .putString(MediaMetadataCompat.METADATA_KEY_ARTIST, artist)
+                    .putString(
+                        MediaMetadataCompat.METADATA_KEY_TITLE,
+                        title
+                    )
                     .build()
             )
 
-            current.setPlaybackState(
+            session?.setPlaybackState(
                 PlaybackStateCompat.Builder()
-                    .setActions(
-                        PlaybackStateCompat.ACTION_PLAY or
-                        PlaybackStateCompat.ACTION_PAUSE
-                    )
                     .setState(
                         if (playing) PlaybackStateCompat.STATE_PLAYING
                         else PlaybackStateCompat.STATE_PAUSED,
-                        PlaybackStateCompat.PLAYBACK_POSITION_UNKNOWN,
+                        0,
                         1f
                     )
                     .build()
@@ -95,57 +56,31 @@ class BrowserMediaNotification(
         }
     }
 
-    // Inject after each page finishes loading
-
-    fun onPageFinished() {
+    fun detectAudio() {
         web.evaluateJavascript(
             """
             (() => {
-                if (window.__blockwiseMediaInstalled) return;
-                window.__blockwiseMediaInstalled = true;
+                const send = () => {
+                    const media = [...document.querySelectorAll('audio, video')];
+                    const active = media.find(e => !e.paused && !e.ended);
 
-                function attach(media) {
-                    if (media.dataset.blockwiseMedia) return;
-                    media.dataset.blockwiseMedia = "true";
+                    BlockwiseMedia.update(
+                        document.title || "Web audio",
+                        !!active
+                    );
+                };
 
-                    function update() {
-                        const metadata = navigator.mediaSession?.metadata;
+                document.addEventListener("play", send, true);
+                document.addEventListener("pause", send, true);
+                document.addEventListener("ended", send, true);
 
-                        BlockwiseMedia.update(
-                            metadata?.title || document.title || "Unknown audio",
-                            metadata?.artist || "",
-                            !media.paused && !media.ended
-                        );
-                    }
-
-                    media.addEventListener("play", update);
-                    media.addEventListener("pause", update);
-                    media.addEventListener("ended", update);
-                }
-
-                function scan() {
-                    document.querySelectorAll("audio, video")
-                        .forEach(attach);
-                }
-
-                scan();
-
-                new MutationObserver(scan).observe(
-                    document.documentElement,
-                    { childList: true, subtree: true }
-                );
+                send();
             })();
             """.trimIndent(),
             null
         )
     }
-
-    fun release() {
-        session?.release()
-        session = null
-    }
 }
-
 
 
 
