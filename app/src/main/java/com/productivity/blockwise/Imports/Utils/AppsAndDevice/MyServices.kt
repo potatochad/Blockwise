@@ -13,6 +13,51 @@ import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
 import com.productivity.blockwise.Imports.UI_visible.Notification.*
 
+class BrowserPlayer(
+    looper: Looper,
+    private val onPlay: (Boolean) -> Unit
+) : SimpleBasePlayer(looper) {
+
+    private var title = "Web audio"
+    private var playing = false
+
+    override fun getState(): State {
+        return State.Builder()
+            .setAvailableCommands(
+                Player.Commands.Builder()
+                    .add(Player.COMMAND_PLAY_PAUSE)
+                    .add(Player.COMMAND_GET_METADATA)
+                    .build()
+            )
+            .setPlaybackState(
+                if (playing) Player.STATE_READY
+                else Player.STATE_IDLE
+            )
+            .setPlayWhenReady(
+                playing,
+                Player.PLAY_WHEN_READY_CHANGE_REASON_USER_REQUEST
+            )
+            .setPlaylistMetadata(
+                MediaMetadata.Builder()
+                    .setTitle(title)
+                    .build()
+            )
+            .build()
+    }
+
+    override fun handleSetPlayWhenReady(
+        playWhenReady: Boolean
+    ): ListenableFuture<*> {
+        onPlay(playWhenReady)
+        return Futures.immediateVoidFuture()
+    }
+
+    fun update(title: String, playing: Boolean) {
+        this.title = title
+        this.playing = playing
+        invalidateState()
+    }
+}
 
 class BackgroundAudio : MediaSessionService() {
 
