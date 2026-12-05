@@ -14,35 +14,38 @@ import androidx.media3.session.MediaSessionService
 import com.productivity.blockwise.Imports.UI_visible.Notification.*
 
 
-class BackgroundAudio : Service() {
+class BackgroundAudio : MediaSessionService() {
 
-	//MediaSession Automatically gets audio and stuff for you.
-	//You only need add the buttons.
-	companion object {
-        var mediaSession: MediaSessionCompat? = null
-	}
-    
+    companion object {
+        var mediaSession: MediaSession? = null
+    }
+
+    private lateinit var player: BrowserPlayer
+
     override fun onCreate() {
         super.onCreate()
 
-        session = MediaSessionCompat(
-            this,
-            "BlockwiseBrowser"
-        )
+        player = BrowserPlayer(mainLooper)
 
-        session.isActive = true
+        mediaSession = MediaSession.Builder(
+            this,
+            player
+        ).build()
     }
+
+    override fun onGetSession(
+        controllerInfo: MediaSession.ControllerInfo
+    ): MediaSession? = mediaSession
 
     override fun onDestroy() {
-        session.release()
+        mediaSession?.release()
+        mediaSession = null
+
+        player.release()
+
         super.onDestroy()
     }
-
-    override fun onBind(intent: Intent?): IBinder? {
-        return null
-    }
 }
-
 
 
 
