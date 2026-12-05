@@ -47,6 +47,32 @@ class BrowserMediaNotification(
 }
 
 
+
+class WebMediaSession(
+    private val webView: WebView
+) {
+
+    
+    // JavaScript -> Kotlin
+
+    @JavascriptInterface
+    fun updateMetadata(title: String, artist: String) {
+        // Update Android MediaSession
+    }
+
+    @JavascriptInterface
+    fun onPlay() {
+        // Update playback state
+    }
+
+    @JavascriptInterface
+    fun onPause() {
+        // Update playback state
+    }
+}
+
+
+
 class BrowserMediaSession(
     val web: WebView
 ) {
@@ -55,28 +81,11 @@ class BrowserMediaSession(
     var duration = 0L
     var playing = no
 
-    val bridge = object {
-        @JavascriptInterface
-        fun state(value: Bool) {
-            appScope {
-                playing = value
-                updateState()
-            }
-        }
-
-        @JavascriptInterface
-        fun progress(position: Double, duration: Double) {
-            appScope {
-                this@BrowserMediaSession.progress(
-                    position.toLong(),
-                    duration.toLong()
-                )
-            }
-        }
-    }
-
     init {
-        web.addJavascriptInterface(bridge, "BlockwiseMedia")
+        webView.addJavascriptInterface(
+            this,//passes in the class itself
+            "BlockwiseMedia"
+        )
         this.connect()
     }
 
@@ -92,34 +101,7 @@ class BrowserMediaSession(
             override fun onSeekTo(pos: Long) = seekTo(pos)
             override fun onFastForward() =
                 seekTo(position + 10_000L)
-            override fun onRewind() =
-                seekTo(position - 10_000L)
-        })
-
-        session.setFlags(
-            MediaSessionCompat.FLAG_HANDLES_MEDIA_BUTTONS or
-            MediaSessionCompat.FLAG_HANDLES_TRANSPORT_CONTROLS
-        )
-
-        session.isActive = true
-        this.session = session
-    }
-
-    fun update(
-        title: Str,
-        artist: Str,
-        text: Str,
-        image: Uri?
-    ) {
-        val metadata = MediaMetadataCompat.Builder()
-            .putString(MediaMetadataCompat.METADATA_KEY_TITLE, title)
-            .putString(MediaMetadataCompat.METADATA_KEY_ARTIST, artist)
-            .putString(MediaMetadataCompat.METADATA_KEY_ALBUM, text)
-            .putLong(MediaMetadataCompat.METADATA_KEY_DURATION, duration)
-            .build()
-
-        session?.setMetadata(metadata)
-        this.updateState()
+        }
     }
 
     fun play() {
