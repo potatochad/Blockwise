@@ -70,8 +70,20 @@ class BackgroundAudio : MediaSessionService() {
     override fun onCreate() {
         super.onCreate()
 
-        player = BrowserPlayer(mainLooper)
-
+        player = BrowserPlayer(
+    Looper.getMainLooper()
+) { play ->
+    webView.post {
+        webView.evaluateJavascript(
+            if (play) {
+                "window.WindWeb.play()"
+            } else {
+                "window.WindWeb.pause()"
+            },
+            null
+        )
+    }
+		}
         mediaSession = MediaSession.Builder(
             this,
             player
