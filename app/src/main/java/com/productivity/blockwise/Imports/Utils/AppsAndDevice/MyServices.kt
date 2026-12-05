@@ -16,6 +16,8 @@ import com.productivity.blockwise.Imports.UI_visible.Notification.*
 
 class BackgroundAudio : Service() {
 
+	//MediaSession Automatically gets audio and stuff for you.
+	//You only need add the buttons.
 	companion object {
         var mediaSession: MediaSessionCompat? = null
 	}
