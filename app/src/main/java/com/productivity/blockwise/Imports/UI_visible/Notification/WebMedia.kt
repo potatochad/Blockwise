@@ -48,31 +48,6 @@ class BrowserMediaNotification(
 
 
 
-class WebMediaSession(
-    private val webView: WebView
-) {
-
-    
-    // JavaScript -> Kotlin
-
-    @JavascriptInterface
-    fun updateMetadata(title: String, artist: String) {
-        // Update Android MediaSession
-    }
-
-    @JavascriptInterface
-    fun onPlay() {
-        // Update playback state
-    }
-
-    @JavascriptInterface
-    fun onPause() {
-        // Update playback state
-    }
-}
-
-
-
 class BrowserMediaSession(
     val web: WebView
 ) {
