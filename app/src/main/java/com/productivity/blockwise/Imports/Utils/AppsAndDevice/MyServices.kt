@@ -16,8 +16,10 @@ import com.productivity.blockwise.Imports.UI_visible.Notification.*
 
 class BackgroundAudio : Service() {
 
-    lateinit var session: MediaSessionCompat
-
+	companion object {
+        var mediaSession: MediaSessionCompat? = null
+	}
+    
     override fun onCreate() {
         super.onCreate()
 
