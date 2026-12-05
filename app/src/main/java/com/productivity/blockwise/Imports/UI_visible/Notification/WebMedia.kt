@@ -508,7 +508,7 @@ object PlaybackBridge {
         lastValidPos = -1
     }
 
-    private fun parseSnapshot(json: Str): SongMeta = runCatching {
+    private fun parseSnapshot(json: Str): SongMedia = runCatching {
         val o = JSONObject(json)
         SongMedia(
             title = o.optString("title"),
