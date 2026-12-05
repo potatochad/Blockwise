@@ -14,33 +14,32 @@ import androidx.media3.session.MediaSessionService
 import com.productivity.blockwise.Imports.UI_visible.Notification.*
 
 
+class BackgroundAudio : Service() {
 
-class BackgroundAudio : MediaSessionService() {
-    private var mediaSession: MediaSession? = null
+    lateinit var session: MediaSessionCompat
 
     override fun onCreate() {
         super.onCreate()
 
-        val player = ExoPlayer.Builder(this).build()
+        session = MediaSessionCompat(
+            this,
+            "BlockwiseBrowser"
+        )
 
-        mediaSession = MediaSession.Builder(this, player)
-            .build()
+        session.isActive = true
     }
-
-    override fun onGetSession(
-        controllerInfo: MediaSession.ControllerInfo
-    ): MediaSession? = mediaSession
 
     override fun onDestroy() {
-        mediaSession?.run {
-            player.release()
-            release()
-        }
-
-        mediaSession = null
+        session.release()
         super.onDestroy()
     }
+
+    override fun onBind(intent: Intent?): IBinder? {
+        return null
+    }
 }
+
+
 
 
 class BackgroundService : Service() {
