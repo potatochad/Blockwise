@@ -39,21 +39,6 @@ class LxMediaSessionService : MediaSessionService() {
         player.controller = sharedController
 
 		
-        player.addListener(object : androidx.media3.common.Player.Listener {
-            override fun onMediaMetadataChanged(mediaMetadata: androidx.media3.common.MediaMetadata) {
-                Log.i(TAG, "Listener.onMediaMetadataChanged: title=${mediaMetadata.title}")
-            }
-            override fun onMediaItemTransition(mediaItem: androidx.media3.common.MediaItem?, reason: Int) {
-                Log.i(TAG, "Listener.onMediaItemTransition: id=${mediaItem?.mediaId}, reason=$reason")
-            }
-            override fun onPlaybackStateChanged(playbackState: Int) {
-                Log.i(TAG, "Listener.onPlaybackStateChanged: state=$playbackState")
-            }
-            override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
-                Log.i(TAG, "Listener.onPlayWhenReadyChanged: playWhenReady=$playWhenReady, reason=$reason")
-            }
-        })
-		
         stateJob = serviceScope {
             PlaybackBridge.state.collectLatest { st ->
                 player.applyAll(st.song, st.isPlaying, st.positionSec, st.durationSec)
@@ -62,10 +47,6 @@ class LxMediaSessionService : MediaSessionService() {
         session = MediaSession.Builder(this, player).build()
     }
 
-    override fun onTaskRemoved(rootIntent: Intent?) {
-        if (!player.isPlaying) stopSelf()
-        super.onTaskRemoved(rootIntent)
-    }
 
     override fun onDestroy() {
         stateJob?.cancel()
@@ -107,6 +88,14 @@ class BackgroundAudio : MediaSessionService() {
             isActive = true
         }
     }
+
+	
+	//Swiping the recent-apps list card of blockwise
+	//That's what onTaskRemoved() refers to.
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        // (uncomment later) if (!player.isPlaying) stopSelf()
+        super.onTaskRemoved(rootIntent)
+	}
 
 	override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? = session
 
