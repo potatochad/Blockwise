@@ -276,7 +276,7 @@ class WebViewPlayer : SimpleBasePlayer(Looper.getMainLooper()) {
         .setSeekForwardIncrementMs(5000)
         .build()
 
-    fun applyAll(meta: SongMeta, isPlaying: Boolean, positionSec: Long, durationSec: Long) {
+    fun applyAll(meta: SongMedia, isPlaying: Bool, positionSec: Long, durationSec: Long) {
         log("applyAll: title='${meta.title}' isPlaying=$isPlaying pos=$positionSec dur=$durationSec")
 
         val mediaMetadata = MediaMetadata.Builder()
@@ -314,7 +314,7 @@ class WebViewPlayer : SimpleBasePlayer(Looper.getMainLooper()) {
         invalidateState()
     }
 
-    fun applyMetadata(meta: SongMeta) {
+    fun applyMetadata(meta: SongMedia) {
         log("applyMetadata: title='${meta.title}' artist='${meta.artist}' dur=${meta.durationSec} pos=${meta.positionSec}")
         val mediaMetadata = MediaMetadata.Builder()
             .setTitle(meta.title.ifEmpty { "BlockwisePlayer" })
@@ -386,7 +386,7 @@ class WebViewPlayer : SimpleBasePlayer(Looper.getMainLooper()) {
 
     fun dumpState(): Str = "playlist.size=${currentState.playlist.size}, index=${currentState.currentMediaItemIndex}, playWhenReady=${currentState.playWhenReady}, state=${currentState.playbackState}"
 
-    override fun handleSetPlayWhenReady(playWhenReady: Boolean): ListenableFuture<*> {
+    override fun handleSetPlayWhenReady(playWhenReady: Bool): ListenableFuture<*> {
         if (currentState.playWhenReady != playWhenReady) {
             controller?.togglePlay()
         }
@@ -564,12 +564,10 @@ class JsBridge(private val webViewProvider: () -> WebView?) {
     }
 
 
-    /*
     fun togglePlay() = invoke("window.LXPlayer && window.LXPlayer.togglePlay()")
     fun playNext() = invoke("window.LXPlayer && window.LXPlayer.playNext()")
     fun playPrev() = invoke("window.LXPlayer && window.LXPlayer.playPrev()")
     fun seekTo(sec: Long) = invoke("window.LXPlayer && window.LXPlayer.seek($sec)")
-    */
     
     private fun invoke(js: Str) {
         mainHandler.post {
