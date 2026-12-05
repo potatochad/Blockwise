@@ -22,17 +22,12 @@ import android.support.v4.media.session.MediaSessionCompat
 class BackgroundAudio : MediaSessionService() {
     companion object {
         var session: MediaSessionCompat? = null
-
-		private const val TAG = "LxMediaSessionService"
-        const val NOTIFICATION_CHANNEL_ID = "lxplayer_playback"
-
         var sharedController: JsBridge? = null
     }
 
-	private lateinit var player: WebViewPlayer
-    private val serviceScope = appScope
-    private var session: MediaSession? = null
-    private var stateJob: Job? = null
+	lateinit var player: WebViewPlayer
+    var session: MediaSession? = null
+    var stateJob: Job? = null
 
     override fun onCreate() {
         super.onCreate()
@@ -43,7 +38,7 @@ class BackgroundAudio : MediaSessionService() {
 		player = WebViewPlayer()
         player.controller = sharedController
 
-        stateJob = serviceScope {
+        stateJob = appScope {
             PlaybackBridge.state.collectLatest { st ->
                 player.applyAll(st.song, st.isPlaying, st.positionSec, st.durationSec)
 			}
