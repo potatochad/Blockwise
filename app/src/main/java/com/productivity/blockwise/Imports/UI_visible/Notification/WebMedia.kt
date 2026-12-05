@@ -31,6 +31,217 @@ import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
 
 
+/*
+
+package com.cakker.lxplayer.web
+
+import android.annotation.SuppressLint
+import android.content.Context
+import android.util.Log
+import android.view.ViewGroup
+import android.webkit.WebChromeClient
+import android.webkit.WebResourceRequest
+import android.webkit.WebSettings
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.viewinterop.AndroidView
+import com.cakker.lxplayer.LXPlayerApp
+
+/**
+ * WebView 全局单例持有器。
+ *
+ * WebView 用 Application context 创建，生命周期完全独立于 Activity 和 Compose。
+ * Activity onStop→onResume 或 Compose dispose→recompose 时，WebView 实例不变。
+ *
+ * 关键设计：
+ * - WebView 只在首次调用 [ensureCreated] 时加载 URL，之后永不重新加载
+ * - Composable 只负责 attach/detach，不创建不销毁
+ * - Activity onDestroy 时不销毁 WebView（进程级别的 Application 会在退出时自动清理）
+ */
+object WebViewHolder {
+    private const val TAG = "MusicWebView"
+
+    var webView: WebView? = null
+        private set
+
+    var jsBridge: JsBridge? = null
+        private set
+
+    /** 当前已加载的 baseUrl，用于检测地址变化。 */
+    private var currentBaseUrl: String? = null
+
+    /**
+     * 首次调用时创建 WebView 并加载 URL；后续调用返回已有实例。
+     * 如果 baseUrl 变了（用户在配置页改了地址），自动销毁旧 WebView 并重建。
+     */
+    fun ensureCreated(baseUrl: String): JsBridge {
+        webView?.let { wv ->
+            if (currentBaseUrl == baseUrl) {
+                Log.i(TAG, "ensureCreated: returning EXISTING WebView, url=${wv.url}")
+                return jsBridge!!
+            }
+            // 地址变了——销毁旧的，重新创建
+            Log.i(TAG, "ensureCreated: URL changed ($currentBaseUrl → $baseUrl), recreating")
+            destroy()
+        }
+
+        Log.i(TAG, "ensureCreated: creating NEW WebView, baseUrl=$baseUrl")
+        val appCtx = LXPlayerApp.get()
+        jsBridge = JsBridge(webViewProvider = { webView })
+        val wv = createConfiguredWebView(appCtx).also { configure(it, jsBridge!!, baseUrl) }
+        webView = wv
+        currentBaseUrl = baseUrl
+        return jsBridge!!
+    }
+
+    /** 从父 View 中 detach（不销毁）。 */
+    fun detach() {
+        webView?.let { wv ->
+            Log.i(TAG, "detach: removing from parent")
+            (wv.parent as? ViewGroup)?.removeView(wv)
+        }
+    }
+
+    /** 彻底销毁 WebView（地址变更时调用）。 */
+    fun destroy() {
+        webView?.let { wv ->
+            Log.i(TAG, "destroy: destroying WebView")
+            (wv.parent as? ViewGroup)?.removeView(wv)
+            wv.destroy()
+        }
+        webView = null
+        jsBridge = null
+        currentBaseUrl = null
+    }
+}
+
+/**
+ * 宿主 WebView：加载 lxserver web 播放器，注入 [JsBridge] 与 inject.js。
+ *
+ * @param baseUrl 完整播放器地址，如 http://192.168.1.10:9527/music
+ * @param onReady WebView 就绪后回调，参数为控制桥（供系统媒体通知反向控制）。
+ * @param onWebViewAvailable WebView 实例创建后回调，用于返回键等原生侧控制。
+ */
+@SuppressLint("SetJavaScriptEnabled")
+@Composable
+fun MusicWebView(
+    baseUrl: String,
+    onReady: (JsBridge) -> Unit,
+    onWebViewAvailable: (WebView) -> Unit = {},
+    modifier: Modifier = Modifier,
+) {
+    // WebView 在全局单例中，不受 Compose 生命周期影响
+    val jsBridge = WebViewHolder.ensureCreated(baseUrl)
+
+    AndroidView(
+        modifier = modifier,
+        factory = { ctx: Context ->
+            // 返回已存在的 WebView（或首次创建）
+            val wv = WebViewHolder.ensureCreated(baseUrl).let { WebViewHolder.webView!! }
+            // 把 WebView 从上一个父 View 摘下来（如果有），然后 AndroidView 会自动 addView
+            (wv.parent as? ViewGroup)?.removeView(wv)
+            onWebViewAvailable(wv)
+            onReady(jsBridge)
+            wv
+        },
+        // 不在 update 里做任何事——WebView 由全局单例管理
+        update = { }
+    )
+
+    // Composable dispose 时只 detach，不销毁
+    DisposableEffect(Unit) {
+        onDispose {
+            WebViewHolder.detach()
+        }
+    }
+}
+
+@SuppressLint("SetJavaScriptEnabled")
+private fun createConfiguredWebView(ctx: Context): WebView {
+    WebView.setWebContentsDebuggingEnabled(true)
+    return WebView(ctx).apply {
+        settings.javaScriptEnabled = true
+        settings.domStorageEnabled = true
+        settings.allowFileAccess = false
+        settings.allowContentAccess = true
+        settings.mediaPlaybackRequiresUserGesture = false
+        settings.loadWithOverviewMode = true
+        settings.useWideViewPort = true
+        settings.cacheMode = WebSettings.LOAD_DEFAULT
+        settings.javaScriptCanOpenWindowsAutomatically = false
+        settings.setSupportMultipleWindows(false)
+        settings.userAgentString = settings.userAgentString + " LXPlayer/1.0 (Android)"
+
+        // 跟随系统暗色模式：Android 13+ (API 33+) 支持 WebSettings.forceDark
+        // 但 Android 14+ (API 34+) 废弃了 forceDark，改用 Compose/主题层处理。
+        // 这里用 AndroidX 的 WebSettingsCompat 设置 algorithmic darkening。
+        val nightModeFlags = ctx.resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK
+        val isDark = nightModeFlags == android.content.res.Configuration.UI_MODE_NIGHT_YES
+        if (isDark) {
+            // API 33+: 用 forceDark 系列API让 WebView 内容跟随暗色
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+                // API 34+ 废弃了这些，但仍然有效（作为 fallback）
+                settings.forceDark = WebSettings.FORCE_DARK_ON
+            }
+        }
+    }
+}
+
+@SuppressLint("SetJavaScriptEnabled")
+private fun configure(wv: WebView, jsBridge: JsBridge, baseUrl: String) {
+    wv.addJavascriptInterface(jsBridge, "AndroidBridge")
+
+    wv.webViewClient = object : WebViewClient() {
+        override fun onPageStarted(view: WebView?, url: String?, favicon: android.graphics.Bitmap?) {
+            super.onPageStarted(view, url, favicon)
+            Log.i("MusicWebView", "onPageStarted: $url")
+        }
+        override fun onPageFinished(view: WebView?, url: String?) {
+            super.onPageFinished(view, url)
+            Log.i("MusicWebView", "onPageFinished: $url")
+            view?.let { injectScript(it) }
+        }
+
+        override fun onReceivedError(
+            view: WebView?, request: WebResourceRequest?, error: android.webkit.WebResourceError?
+        ) {
+            super.onReceivedError(view, request, error)
+            Log.e("MusicWebView", "onReceivedError: ${request?.url} | ${error?.description} (code=${error?.errorCode})")
+        }
+
+        override fun onReceivedHttpError(
+            view: WebView?, request: WebResourceRequest?, errorResponse: android.webkit.WebResourceResponse?
+        ) {
+            super.onReceivedHttpError(view, request, errorResponse)
+            Log.e("MusicWebView", "onReceivedHttpError: ${request?.url} | status=${errorResponse?.statusCode}")
+        }
+
+        override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+            // 不拦截任何导航——让 SPA 自己的路由系统正常工作。
+            // 之前 view.loadUrl() + return true 会导致每次导航都整页重载，
+            // 破坏 SPA 的 pushState 路由和历史栈，返回键失灵。
+            Log.d("MusicWebView", "shouldOverrideUrlLoading: ${request.url} (not overridden)")
+            return false
+        }
+    }
+    wv.webChromeClient = WebChromeClient()
+
+    wv.loadUrl(baseUrl)
+}
+
+private fun injectScript(view: WebView) {
+    runCatching {
+        val js = view.context.assets.open("inject.js").bufferedReader().use { it.readText() }
+        view.evaluateJavascript(js, null)
+    }.onFailure { Log.e("MusicWebView", "inject failed", it) }
+}
+*/
+
+
+
 @UnstableApi
 class WebViewPlayer : SimpleBasePlayer(Looper.getMainLooper()) {
     var controller: JsBridge? = null
