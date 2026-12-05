@@ -518,7 +518,7 @@ object PlaybackBridge {
             durationSec = o.optDouble("duration", 0.0).toLong(),
             positionSec = o.optDouble("position", 0.0).toLong()
         )
-    }.getOrDefault(SongMeta())
+    }.getOrDefault(SongMedia())
 }
 
 
