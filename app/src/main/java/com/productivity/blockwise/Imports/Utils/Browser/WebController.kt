@@ -18,6 +18,8 @@ import android.util.Log
 class WebController(
     ctx: Context //!NEEDS ONLY LOCAL CONTEXT
 ): WebEngine(ctx) {  
+	val mediaNotification = BrowserMediaNotification(webView)
+
 	init {
 		
 		//should run first
@@ -26,7 +28,7 @@ class WebController(
 			this.backgroundAudio()
 		}
 		onPageFinished {
-			//browserNotification.pageLoaded()
+			mediaNotification.onPageFinished()
 			webView.gray(90f)
 			swipeRefresh.isRefreshing = no
 		}
@@ -70,8 +72,7 @@ class WebController(
 	val web: WebView?
         get() = webView
 
-	//val browserNotification = BrowserMediaNotification(web)
-
+	
     fun blockImages(Do: () -> Bool = { yes }) {
         shouldInterceptRequest { request ->
             val url = request.url.toString().lowercase()
