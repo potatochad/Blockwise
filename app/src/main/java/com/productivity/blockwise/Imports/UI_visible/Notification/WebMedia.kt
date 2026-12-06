@@ -80,8 +80,6 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun TestScreen2() {
-    val notifPermissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { /* 结果不阻塞：用户拒绝也能播放，只是无通知 */ }
-
     var webViewRef: WebView? = null
     var wasPlayingBeforeBackground: Boolean = false
     
