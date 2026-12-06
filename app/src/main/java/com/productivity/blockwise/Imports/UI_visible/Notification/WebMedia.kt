@@ -80,71 +80,60 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun TestScreen2() {
-    private val notifPermissionLauncher =
-        registerForActivityResult(ActivityResultContracts.RequestPermission()) { /* 结果不阻塞：用户拒绝也能播放，只是无通知 */ }
+    val notifPermissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { /* 结果不阻塞：用户拒绝也能播放，只是无通知 */ }
 
-    private var webViewRef: WebView? = null
-
-    /** 记录上次 onStop 时的播放状态，onResume 时据此恢复。 */
-    private var wasPlayingBeforeBackground: Boolean = false
-
+    var webViewRef: WebView? = null
+    var wasPlayingBeforeBackground: Boolean = false
     
     val serverUrl by settings.serverUrl.collectAsState(initial = "")
     val playerPath by settings.playerPath.collectAsState(initial = Settings.DEFAULT_PLAYER_PATH)
     val scope = rememberCoroutineScope()
     var showConfig by remember { mutableStateOf(false) }
 
-            // 显示配置页的条件：没有地址，或者用户手动点了设置按钮
-            if (serverUrl.isEmpty() || showConfig) {
-                // 配置页返回键：有已保存地址 → 回播放页；无（首次配置）→ 不拦截，退出 App
-                BackHandler(enabled = serverUrl.isNotEmpty()) {
+    if (serverUrl.isEmpty() || showConfig) {
+        BackHandler(enabled = serverUrl.isNotEmpty()) {
+            showConfig = false
+        }
+        ServerConfigScreen(
+            initialUrl = serverUrl,
+            initialPath = playerPath,
+            onConnect = { url, path ->
+                scope.launch {
+                    settings.save(url, path)
                     showConfig = false
                 }
-                ServerConfigScreen(
-                    initialUrl = serverUrl,
-                    initialPath = playerPath,
-                    onConnect = { url, path ->
-                        scope.launch {
-                            settings.save(url, path)
-                            showConfig = false
-                        }
-                    },
-                    onBack = if (serverUrl.isNotEmpty()) {
-                        { showConfig = false }
-                    } else null
-                )
-            } else {
-                PlayerScaffold(
-                    baseUrl = "${serverUrl}${pathOrDefault(playerPath)}",
-                    onReady = { bridge -> onWebViewReady(bridge) },
-                    onWebViewAvailable = { webView -> webViewRef = webView },
-                    onSettingsClick = { showConfig = true }
-                )
-            }
+            },
+            onBack = if (serverUrl.isNotEmpty()) {
+                { showConfig = false }
+            } else null
+        )
+    } else {
+        PlayerScaffold(
+            baseUrl = "${serverUrl}${pathOrDefault(playerPath)}",
+            onReady = { bridge -> onWebViewReady(bridge) },
+            onWebViewAvailable = { webView -> webViewRef = webView },
+            onSettingsClick = { showConfig = true }
+        )
+    }
 
-        // 返回手势：仅处理播放页的 WebView 历史栈
-        // 配置页的返回由 Compose 的 BackHandler 处理（优先级更高）
-        onBackPressedDispatcher.addCallback(this) {
-            val webView = webViewRef
-            if (webView != null && webView.canGoBack()) {
-                webView.goBack()
-            } else {
-                isEnabled = false
-                onBackPressedDispatcher.onBackPressed()
-            }
+    onBackPressedDispatcher.addCallback(this) {
+        val webView = webViewRef
+        if (webView != null && webView.canGoBack()) {
+            webView.goBack()
+        } else {
+            isEnabled = false
+            onBackPressedDispatcher.onBackPressed()
         }
+    }
+    
+    maybeRequestNotificationPermission()
 
-        // 首次启动申请通知权限
-        maybeRequestNotificationPermission()
-
-    private fun pathOrDefault(path: String): String =
+    fun pathOrDefault(path: String): String =
         if (path.isBlank()) Settings.DEFAULT_PLAYER_PATH else path
 
-    private var controllerFuture: ListenableFuture<MediaController>? = null
+    var controllerFuture: ListenableFuture<MediaController>? = null
 
-    
-    @UnstableApi
-    private fun onWebViewReady(bridge: JsBridge) {
+    fun onWebViewReady(bridge: JsBridge) {
         LxMediaSessionService.sharedController = bridge
         val sessionToken = SessionToken(this, android.content.ComponentName(this, LxMediaSessionService::class.java))
         controllerFuture = MediaController.Builder(this, sessionToken).buildAsync()
@@ -199,7 +188,7 @@ fun TestScreen2() {
     }
     */
 
-    private fun maybeRequestNotificationPermission() {
+    fun maybeRequestNotificationPermission() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             val granted = ContextCompat.checkSelfPermission(
                 this, Manifest.permission.POST_NOTIFICATIONS
