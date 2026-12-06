@@ -220,6 +220,8 @@ fun TestScreen2() {
             initialPath = playerPath,
             onConnect = { url, path ->
                 scope.launch {
+                    serverUrl = url
+                    playerPath = path
                     showConfig = no
                 }
             },
