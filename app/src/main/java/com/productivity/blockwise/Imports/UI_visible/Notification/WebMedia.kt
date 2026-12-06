@@ -53,24 +53,10 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
 import com.google.common.util.concurrent.ListenableFuture
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.systemBars
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -78,7 +64,131 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import com.productivity.blockwise.Imports.Utils.*
 import com.productivity.blockwise.Imports.Utils.String.*
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.*
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
+import com.cakker.lxplayer.store.Settings
 
+
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ServerConfigScreen(
+    initialUrl: String,
+    initialPath: String,
+    onConnect: (serverUrl: String, playerPath: String) -> Unit,
+    onBack: (() -> Unit)? = null,
+) {
+    var url by r(initialUrl)
+    var path by r(initialPath.ifBlank { Settings.DEFAULT_PLAYER_PATH })
+    var urlError by remember { mutableStateOf<String?>(null) }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text("LX Server") },
+                navigationIcon = {
+                    if (onBack != null) {
+                        IconButton(onClick = onBack) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = "返回"
+                            )
+                        }
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color(0xFF6750A4),
+                    titleContentColor = Color.White,
+                    navigationIconContentColor = Color.White
+                )
+            )
+        }
+    ) { padding ->
+        Column(
+            modifier = Mod
+                .fillMaxSize()
+                .padding(padding)
+                .padding(horizontal = 24.dp, vertical = 32.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            // 图标
+            Icon(
+                imageVector = Icons.Filled.MusicNote,
+                contentDescription = null,
+                modifier = Modifier.size(72.dp),
+                tint = Color(0xFF6750A4)
+            )
+            Spacer(Modifier.height(24.dp))
+
+            Text(
+                text = "LXPlayer",
+                style = MaterialTheme.typography.headlineMedium,
+                color = Color(0xFF6750A4)
+            )
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = "LX Server",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(Modifier.height(32.dp))
+
+            // 服务器地址输入
+            OutlinedTextField(
+                value = url,
+                onValueChange = { url = it; urlError = null },
+                label = { Text("Hi") },
+                placeholder = { Text("http://192.168.1.10:9527") },
+                isError = urlError != null,
+                supportingText = urlError?.let { { Text(it) } },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
+                modifier = Modifier.fillMaxWidth()
+            )
+            Spacer(Modifier.height(16.dp))
+
+            // 播放器路径输入
+            OutlinedTextField(
+                value = path,
+                onValueChange = { path = it },
+                label = { Text("播放器路径") },
+                placeholder = { Text("默认 /music") },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth()
+            )
+            Spacer(Modifier.height(32.dp))
+
+            Button(
+                onClick = {
+                    val trimmed = url.trim()
+                    when {
+                        trimmed.isEmpty() -> urlError = "请输入服务器地址"
+                        !trimmed.startsWith("http://") && !trimmed.startsWith("https://") ->
+                            urlError = "地址应以 http:// 或 https:// 开头"
+                        else -> onConnect(trimmed, path.trim().ifBlank { Settings.DEFAULT_PLAYER_PATH })
+                    }
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(52.dp),
+                shape = RoundedCornerShape(16.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF6750A4))
+            ) {
+                Text("连接", style = MaterialTheme.typography.titleMedium)
+            }
+        }
+    }
+}
 
 @Composable
 fun TestScreen2() {
