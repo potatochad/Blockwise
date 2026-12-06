@@ -237,8 +237,8 @@ fun TestScreen2() {
     var controllerFuture: ListenableFuture<MediaController>? = null
 
     fun onWebViewReady(bridge: JsBridge) {
-        LxMediaSessionService.sharedController = bridge
-        val sessionToken = SessionToken(App, android.content.ComponentName(App, LxMediaSessionService::class.java))
+        BackgroundAudio.sharedController = bridge
+        val sessionToken = SessionToken(App, android.content.ComponentName(App, BackgroundAudio::class.java))
         controllerFuture = MediaController.Builder(App, sessionToken).buildAsync()
     }
     
