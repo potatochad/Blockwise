@@ -194,8 +194,8 @@ fun TestScreen2() {
     var webViewRef: WebView? = null
     var wasPlayingBeforeBackground: Bool = no
     
-    val serverUrl by mState("")
-    val playerPath by mState("/music")
+    var serverUrl by mState("")
+    var playerPath by mState("/music")
     val scope = rememberCoroutineScope()
     var showConfig by r(no)
     var controllerFuture by remember {
