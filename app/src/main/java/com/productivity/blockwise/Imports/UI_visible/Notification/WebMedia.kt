@@ -198,6 +198,15 @@ fun TestScreen2() {
     val scope = rememberCoroutineScope()
     var showConfig by r(no)
 
+    fun pathOrDefault(path: String): Str =
+        if (path.isBlank()) "/music" else path
+
+    fun onWebViewReady(bridge: JsBridge) {
+        BackgroundAudio.sharedController = bridge
+        val sessionToken = SessionToken(App, android.content.ComponentName(App, BackgroundAudio::class.java))
+        controllerFuture = MediaController.Builder(App, sessionToken).buildAsync()
+    }
+
     if (serverUrl.empty || showConfig) {
         BackHandler(enabled = serverUrl.notEmpty) {
             showConfig = false
@@ -237,15 +246,9 @@ fun TestScreen2() {
 
     var controllerFuture: ListenableFuture<MediaController>? = null
 
-    fun onWebViewReady(bridge: JsBridge) {
-        BackgroundAudio.sharedController = bridge
-        val sessionToken = SessionToken(App, android.content.ComponentName(App, BackgroundAudio::class.java))
-        controllerFuture = MediaController.Builder(App, sessionToken).buildAsync()
-    }
     
-    fun pathOrDefault(path: String): Str =
-        if (path.isBlank()) "/music" else path
-
+    
+    
 
     /*
     override fun onStop() {
