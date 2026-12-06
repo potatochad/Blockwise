@@ -187,12 +187,7 @@ fun TestScreen2() {
     */
 
     fun maybeRequestNotificationPermission() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            val granted = ContextCompat.checkSelfPermission(
-                this, Manifest.permission.POST_NOTIFICATIONS
-            ) == PackageManager.PERMISSION_GRANTED
-            if (!granted) notifPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-        }
+        Permission.notification()
     }
 }
 
