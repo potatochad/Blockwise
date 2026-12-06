@@ -85,8 +85,8 @@ fun ServerConfigScreen(
     onBack: (() -> Unit)? = null,
 ) {
     var url by r(initialUrl)
-    var path by r(initialPath.ifBlank { Settings.DEFAULT_PLAYER_PATH })
-    var urlError by remember { mutableStateOf<String?>(null) }
+    var path by r(initialPath.ifBlank { "/music" })
+    var urlError by remember { mutableStateOf<Str?>(null) }
 
     Scaffold(
         topBar = {
@@ -171,7 +171,7 @@ fun ServerConfigScreen(
                         trimmed.isEmpty() -> urlError = "请输入服务器地址"
                         !trimmed.startsWith("http://") && !trimmed.startsWith("https://") ->
                             urlError = "地址应以 http:// 或 https:// 开头"
-                        else -> onConnect(trimmed, path.trim().ifBlank { Settings.DEFAULT_PLAYER_PATH })
+                        else -> onConnect(trimmed, path.trim().ifBlank { "/music" })
                     }
                 },
                 modifier = Modifier
@@ -188,11 +188,12 @@ fun ServerConfigScreen(
 
 @Composable
 fun TestScreen2() {
+    val activity = LocalContext.current as ComponentActivity
     var webViewRef: WebView? = null
     var wasPlayingBeforeBackground: Bool = no
     
     val serverUrl by mState("")
-    //val playerPath by 
+    val playerPath by mState("/music")
     val scope = rememberCoroutineScope()
     var showConfig by r(no)
 
@@ -205,7 +206,6 @@ fun TestScreen2() {
             initialPath = playerPath,
             onConnect = { url, path ->
                 scope.launch {
-                    settings.save(url, path)
                     showConfig = no
                 }
             },
@@ -222,13 +222,13 @@ fun TestScreen2() {
         )
     }
 
-    onBackPressedDispatcher.addCallback(App) {
+    activity.onBackPressedDispatcher.addCallback(App) {
         val webView = webViewRef
         if (webView != null && webView.canGoBack()) {
             webView.goBack()
         } else {
             isEnabled = no
-            onBackPressedDispatcher.onBackPressed()
+            activity.onBackPressedDispatcher.onBackPressed()
         }
     }
     
@@ -241,6 +241,10 @@ fun TestScreen2() {
         val sessionToken = SessionToken(App, android.content.ComponentName(App, LxMediaSessionService::class.java))
         controllerFuture = MediaController.Builder(App, sessionToken).buildAsync()
     }
+    
+    fun pathOrDefault(path: String): Str =
+        if (path.isBlank()) "/music" else path
+
 
     /*
     override fun onStop() {
