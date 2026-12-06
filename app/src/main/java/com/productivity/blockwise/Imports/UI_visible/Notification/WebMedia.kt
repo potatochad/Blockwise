@@ -116,7 +116,7 @@ fun TestScreen2() {
         )
     }
 
-    onBackPressedDispatcher.addCallback(this) {
+    onBackPressedDispatcher.addCallback(App) {
         val webView = webViewRef
         if (webView != null && webView.canGoBack()) {
             webView.goBack()
@@ -132,8 +132,8 @@ fun TestScreen2() {
 
     fun onWebViewReady(bridge: JsBridge) {
         LxMediaSessionService.sharedController = bridge
-        val sessionToken = SessionToken(this, android.content.ComponentName(this, LxMediaSessionService::class.java))
-        controllerFuture = MediaController.Builder(this, sessionToken).buildAsync()
+        val sessionToken = SessionToken(App, android.content.ComponentName(App, LxMediaSessionService::class.java))
+        controllerFuture = MediaController.Builder(App, sessionToken).buildAsync()
     }
 
     /*
@@ -196,7 +196,7 @@ private fun PlayerScaffold(
 ) {
     log("PlayerScaffold compose: baseUrl=$baseUrl")
     
-    var pageState by remember { mutableStateOf("password") }
+    var pageState by r("password")
 
     LaunchedEffect(Unit) {
         WebViewHolder.jsBridge?.onPageStateChanged = { state ->
@@ -244,7 +244,7 @@ private fun PlayerScaffold(
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
 fun MusicWebView(
-    baseUrl: String,
+    baseUrl: Str,
     onReady: (JsBridge) -> Unit,
     onWebViewAvailable: (WebView) -> Unit = {},
     modifier: Modifier = Modifier,
