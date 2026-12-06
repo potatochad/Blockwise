@@ -17,8 +17,18 @@ fun SettingsScreen() {
                 title = "Other",
                 onClick = { goTo("SettingsOtherScreen") }
         ) 
+		LazyItem(
+            icon = { BigIcon.ListAlt(0xFF90A4AE) },
+            title = "Test",
+            onClick = { goTo("TestScreen") }
+        )
 	
     }
+}
+
+@Composable
+fun TestScreen(){
+	TestScreen2()
 }
 
 
