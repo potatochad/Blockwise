@@ -81,15 +81,15 @@ import kotlinx.coroutines.launch
 @Composable
 fun TestScreen2() {
     var webViewRef: WebView? = null
-    var wasPlayingBeforeBackground: Boolean = false
+    var wasPlayingBeforeBackground: Bool = no
     
     val serverUrl by mState("")
     //val playerPath by 
     val scope = rememberCoroutineScope()
-    var showConfig by remember { mutableStateOf(false) }
+    var showConfig by r(no)
 
-    if (serverUrl.isEmpty() || showConfig) {
-        BackHandler(enabled = serverUrl.isNotEmpty()) {
+    if (serverUrl.empty || showConfig) {
+        BackHandler(enabled = serverUrl.notEmpty) {
             showConfig = false
         }
         ServerConfigScreen(
@@ -98,11 +98,11 @@ fun TestScreen2() {
             onConnect = { url, path ->
                 scope.launch {
                     settings.save(url, path)
-                    showConfig = false
+                    showConfig = no
                 }
             },
-            onBack = if (serverUrl.isNotEmpty()) {
-                { showConfig = false }
+            onBack = if (serverUrl.notEmpty) {
+                { showConfig = no }
             } else null
         )
     } else {
@@ -119,15 +119,12 @@ fun TestScreen2() {
         if (webView != null && webView.canGoBack()) {
             webView.goBack()
         } else {
-            isEnabled = false
+            isEnabled = no
             onBackPressedDispatcher.onBackPressed()
         }
     }
     
     Permission.notification()
-
-    fun pathOrDefault(path: String): String =
-        if (path.isBlank()) Settings.DEFAULT_PLAYER_PATH else path
 
     var controllerFuture: ListenableFuture<MediaController>? = null
 
