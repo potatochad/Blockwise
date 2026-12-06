@@ -124,7 +124,7 @@ fun TestScreen2() {
         }
     }
     
-    maybeRequestNotificationPermission()
+    Permission.notification()
 
     fun pathOrDefault(path: String): String =
         if (path.isBlank()) Settings.DEFAULT_PLAYER_PATH else path
@@ -185,10 +185,6 @@ fun TestScreen2() {
         webViewRef = null
     }
     */
-
-    fun maybeRequestNotificationPermission() {
-        Permission.notification()
-    }
 }
 
 
@@ -199,13 +195,12 @@ private fun PlayerScaffold(
     onWebViewAvailable: (WebView) -> Unit,
     onSettingsClick: () -> Unit,
 ) {
-    android.util.Log.i("LXPlayer", "PlayerScaffold compose: baseUrl=$baseUrl")
-    // 默认假设在密码页（audio-player 还没出现），按钮先显示
+    log("PlayerScaffold compose: baseUrl=$baseUrl")
+    
     var pageState by remember { mutableStateOf("password") }
 
-    // 每次进入播放页时，重新绑定页面状态回调（WebView 是全局单例，factory 只执行一次）
     LaunchedEffect(Unit) {
-        com.cakker.lxplayer.web.WebViewHolder.jsBridge?.onPageStateChanged = { state ->
+        WebViewHolder.jsBridge?.onPageStateChanged = { state ->
             pageState = state
         }
     }
@@ -215,19 +210,16 @@ private fun PlayerScaffold(
             .fillMaxSize()
             .windowInsetsPadding(WindowInsets.systemBars)
     ) {
-        // 全屏：lxserver web 播放器
         MusicWebView(
             baseUrl = baseUrl,
             onReady = { bridge ->
                 onReady(bridge)
-                // 页面状态变化：更新 Compose state，控制按钮显隐
                 bridge.onPageStateChanged = { state -> pageState = state }
             },
             onWebViewAvailable = onWebViewAvailable,
             modifier = Modifier.fillMaxSize()
         )
 
-        // 右下角浮动设置按钮——只在密码页显示，进入播放器后隐藏
         if (pageState == "password") {
             FloatingActionButton(
                 onClick = onSettingsClick,
@@ -249,8 +241,6 @@ private fun PlayerScaffold(
 }
 
 
-
-//THERE IS ALSO ONE ✴️✴️✴️✴️ IN MAIN.KT
 
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
