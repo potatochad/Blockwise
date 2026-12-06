@@ -76,8 +76,6 @@ import androidx.compose.ui.*
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import com.cakker.lxplayer.store.Settings
-
 
 
 @OptIn(ExperimentalMaterial3Api::class)
