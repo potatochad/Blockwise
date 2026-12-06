@@ -83,8 +83,8 @@ fun TestScreen2() {
     var webViewRef: WebView? = null
     var wasPlayingBeforeBackground: Boolean = false
     
-    val serverUrl by settings.serverUrl.collectAsState(initial = "")
-    val playerPath by settings.playerPath.collectAsState(initial = Settings.DEFAULT_PLAYER_PATH)
+    val serverUrl by mState("")
+    //val playerPath by 
     val scope = rememberCoroutineScope()
     var showConfig by remember { mutableStateOf(false) }
 
