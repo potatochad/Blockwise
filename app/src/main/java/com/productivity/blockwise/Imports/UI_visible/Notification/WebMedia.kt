@@ -198,8 +198,9 @@ fun TestScreen2() {
     val playerPath by mState("/music")
     val scope = rememberCoroutineScope()
     var showConfig by r(no)
-    var controllerFuture: ListenableFuture<MediaController>? = null
-
+    var controllerFuture by remember {
+        mutableStateOf<ListenableFuture<MediaController>?>(null)
+    }
 
     fun pathOrDefault(path: String): Str =
         if (path.isBlank()) "/music" else path
@@ -235,7 +236,7 @@ fun TestScreen2() {
         )
     }
 
-    activity.onBackPressedDispatcher.addCallback(App) {
+    activity.onBackPressedDispatcher.addCallback(activity) {
         val webView = webViewRef
         if (webView != null && webView.canGoBack()) {
             webView.goBack()
