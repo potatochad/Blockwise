@@ -100,7 +100,7 @@ object WebViewHolder {
         }
 
         log("ensureCreated: creating NEW WebView, baseUrl=$baseUrl")
-        val appCtx = LXPlayerApp.get()
+        val appCtx = App
         jsBridge = JsBridge(webViewProvider = { webView })
         val wv = createConfiguredWebView(appCtx).also { configure(it, jsBridge!!, baseUrl) }
         webView = wv
