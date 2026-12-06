@@ -75,6 +75,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.platform.LocalContext
+import androidx.activity.OnBackPressedCallback
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -197,6 +198,8 @@ fun TestScreen2() {
     val playerPath by mState("/music")
     val scope = rememberCoroutineScope()
     var showConfig by r(no)
+    var controllerFuture: ListenableFuture<MediaController>? = null
+
 
     fun pathOrDefault(path: String): Str =
         if (path.isBlank()) "/music" else path
@@ -244,8 +247,7 @@ fun TestScreen2() {
     
     Permission.notification()
 
-    var controllerFuture: ListenableFuture<MediaController>? = null
-
+    
     
     
     
