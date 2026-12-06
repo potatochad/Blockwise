@@ -41,6 +41,260 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.AndroidView
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import android.os.Bundle
+import android.webkit.WebView
+import androidx.activity.ComponentActivity
+import androidx.activity.addCallback
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
+import androidx.core.view.WindowCompat
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.session.MediaController
+import androidx.media3.session.SessionToken
+import com.google.common.util.concurrent.ListenableFuture
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
+
+
+class MainActivity : ComponentActivity() {
+    private val notifPermissionLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { /* 结果不阻塞：用户拒绝也能播放，只是无通知 */ }
+
+    private var webViewRef: WebView? = null
+
+    /** 记录上次 onStop 时的播放状态，onResume 时据此恢复。 */
+    private var wasPlayingBeforeBackground: Boolean = false
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        // 关键修复：让窗口内容绘制在系统栏（状态栏、导航栏）内部，避免 WebView 内容与系统栏重叠。
+        WindowCompat.setDecorFitsSystemWindows(window, true)
+
+        setContent {
+            val serverUrl by settings.serverUrl.collectAsState(initial = "")
+            val playerPath by settings.playerPath.collectAsState(initial = Settings.DEFAULT_PLAYER_PATH)
+            val scope = rememberCoroutineScope()
+            var showConfig by remember { mutableStateOf(false) }
+
+            // 显示配置页的条件：没有地址，或者用户手动点了设置按钮
+            if (serverUrl.isEmpty() || showConfig) {
+                // 配置页返回键：有已保存地址 → 回播放页；无（首次配置）→ 不拦截，退出 App
+                BackHandler(enabled = serverUrl.isNotEmpty()) {
+                    showConfig = false
+                }
+                ServerConfigScreen(
+                    initialUrl = serverUrl,
+                    initialPath = playerPath,
+                    onConnect = { url, path ->
+                        scope.launch {
+                            settings.save(url, path)
+                            showConfig = false
+                        }
+                    },
+                    onBack = if (serverUrl.isNotEmpty()) {
+                        { showConfig = false }
+                    } else null
+                )
+            } else {
+                PlayerScaffold(
+                    baseUrl = "${serverUrl}${pathOrDefault(playerPath)}",
+                    onReady = { bridge -> onWebViewReady(bridge) },
+                    onWebViewAvailable = { webView -> webViewRef = webView },
+                    onSettingsClick = { showConfig = true }
+                )
+            }
+        }
+
+        // 返回手势：仅处理播放页的 WebView 历史栈
+        // 配置页的返回由 Compose 的 BackHandler 处理（优先级更高）
+        onBackPressedDispatcher.addCallback(this) {
+            val webView = webViewRef
+            if (webView != null && webView.canGoBack()) {
+                webView.goBack()
+            } else {
+                isEnabled = false
+                onBackPressedDispatcher.onBackPressed()
+            }
+        }
+
+        // 首次启动申请通知权限
+        maybeRequestNotificationPermission()
+    }
+
+    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
+        super.onConfigurationChanged(newConfig)
+        val isDark = newConfig.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK ==
+                android.content.res.Configuration.UI_MODE_NIGHT_YES
+        android.util.Log.i("LXPlayer", "onConfigurationChanged: isDark=$isDark")
+
+        // 手动更新系统栏外观（configChanges="uiMode" 导致 Activity 不重建，theme 不会自动重应用）
+        val controller = WindowCompat.getInsetsController(window, window.decorView)
+        controller.isAppearanceLightStatusBars = !isDark   // 亮色 → 深色图标；暗色 → 浅色图标
+        controller.isAppearanceLightNavigationBars = !isDark
+
+        // 窗口背景也要手动切（系统栏透明，显示的就是 windowBackground）
+        val bg = if (isDark) 0xFF111827.toInt() else 0xFFF9FAFB.toInt()
+        window.decorView.setBackgroundColor(bg)
+
+        // 同步 Web 页面主题
+        webViewRef?.evaluateJavascript(
+            "if (window.setAppearance) { window.setAppearance('${if (isDark) "dark" else "light"}', false); };",
+            null
+        )
+    }
+
+    private fun pathOrDefault(path: String): String =
+        if (path.isBlank()) Settings.DEFAULT_PLAYER_PATH else path
+
+    private var controllerFuture: ListenableFuture<MediaController>? = null
+
+    
+    @UnstableApi
+    private fun onWebViewReady(bridge: JsBridge) {
+        LxMediaSessionService.sharedController = bridge
+        val sessionToken = SessionToken(this, android.content.ComponentName(this, LxMediaSessionService::class.java))
+        controllerFuture = MediaController.Builder(this, sessionToken).buildAsync()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        // 记住后台前的播放状态
+        wasPlayingBeforeBackground = PlaybackBridge.state.value.isPlaying
+        android.util.Log.i("LXPlayer", "onStop: wasPlaying=$wasPlayingBeforeBackground")
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // 从后台回来时，如果之前在播放，主动恢复 audio 播放
+        if (wasPlayingBeforeBackground) {
+            android.util.Log.i("LXPlayer", "onResume: was playing before background, scheduling resume")
+            webViewRef?.postDelayed({
+                val wv = webViewRef ?: return@postDelayed
+                android.util.Log.i("LXPlayer", "onResume: checking audio state and resuming")
+                wv.evaluateJavascript("""
+                    (function() {
+                        var a = document.getElementById('audio-player');
+                        if (!a) return;
+                        if (a.paused && a.readyState >= 2 && a.currentTime > 0) {
+                            a.play().then(function() {
+                                if (window.AndroidBridge) AndroidBridge.log('[native-resume] audio.play() succeeded');
+                            }).catch(function(e) {
+                                if (window.AndroidBridge) AndroidBridge.log('[native-resume] audio.play() failed: ' + e.message);
+                                if (window.togglePlay) { window.togglePlay(); AndroidBridge.log('[native-resume] fallback togglePlay()'); }
+                            });
+                        }
+                    })();
+                """.trimIndent(), null)
+            }, 500)
+            wasPlayingBeforeBackground = false
+        }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        controllerFuture?.let { future ->
+            if (future.isDone) {
+                runCatching { future.get().release() }
+            }
+        }
+        controllerFuture = null
+        webViewRef = null
+    }
+
+    private fun maybeRequestNotificationPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            val granted = ContextCompat.checkSelfPermission(
+                this, Manifest.permission.POST_NOTIFICATIONS
+            ) == PackageManager.PERMISSION_GRANTED
+            if (!granted) notifPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
+}
+
+
+@androidx.compose.runtime.Composable
+private fun PlayerScaffold(
+    baseUrl: String,
+    onReady: (JsBridge) -> Unit,
+    onWebViewAvailable: (WebView) -> Unit,
+    onSettingsClick: () -> Unit,
+) {
+    android.util.Log.i("LXPlayer", "PlayerScaffold compose: baseUrl=$baseUrl")
+    // 默认假设在密码页（audio-player 还没出现），按钮先显示
+    var pageState by remember { mutableStateOf("password") }
+
+    // 每次进入播放页时，重新绑定页面状态回调（WebView 是全局单例，factory 只执行一次）
+    LaunchedEffect(Unit) {
+        com.cakker.lxplayer.web.WebViewHolder.jsBridge?.onPageStateChanged = { state ->
+            pageState = state
+        }
+    }
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .windowInsetsPadding(WindowInsets.systemBars)
+    ) {
+        // 全屏：lxserver web 播放器
+        MusicWebView(
+            baseUrl = baseUrl,
+            onReady = { bridge ->
+                onReady(bridge)
+                // 页面状态变化：更新 Compose state，控制按钮显隐
+                bridge.onPageStateChanged = { state -> pageState = state }
+            },
+            onWebViewAvailable = onWebViewAvailable,
+            modifier = Modifier.fillMaxSize()
+        )
+
+        // 右下角浮动设置按钮——只在密码页显示，进入播放器后隐藏
+        if (pageState == "password") {
+            FloatingActionButton(
+                onClick = onSettingsClick,
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(16.dp)
+                    .size(48.dp),
+                containerColor = Color(0x99000000),
+                contentColor = Color.White
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.Settings,
+                    contentDescription = "服务器设置",
+                    modifier = Modifier.size(24.dp)
+                )
+            }
+        }
+    }
+}
+
 
 
 //THERE IS ALSO ONE ✴️✴️✴️✴️ IN MAIN.KT
