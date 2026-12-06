@@ -30,13 +30,6 @@ import com.google.common.collect.ImmutableList
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
 
-
-/*
-THERE IS ALSO ONE ✴️✴️✴️✴️ IN MAIN.KT
-
-
-package com.cakker.lxplayer.web
-
 import android.annotation.SuppressLint
 import android.content.Context
 import android.util.Log
@@ -48,85 +41,10 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.viewinterop.AndroidView
-import com.cakker.lxplayer.LXPlayerApp
 
-/**
- * WebView 全局单例持有器。
- *
- * WebView 用 Application context 创建，生命周期完全独立于 Activity 和 Compose。
- * Activity onStop→onResume 或 Compose dispose→recompose 时，WebView 实例不变。
- *
- * 关键设计：
- * - WebView 只在首次调用 [ensureCreated] 时加载 URL，之后永不重新加载
- * - Composable 只负责 attach/detach，不创建不销毁
- * - Activity onDestroy 时不销毁 WebView（进程级别的 Application 会在退出时自动清理）
- */
-object WebViewHolder {
-    private const val TAG = "MusicWebView"
 
-    var webView: WebView? = null
-        private set
+//THERE IS ALSO ONE ✴️✴️✴️✴️ IN MAIN.KT
 
-    var jsBridge: JsBridge? = null
-        private set
-
-    /** 当前已加载的 baseUrl，用于检测地址变化。 */
-    private var currentBaseUrl: String? = null
-
-    /**
-     * 首次调用时创建 WebView 并加载 URL；后续调用返回已有实例。
-     * 如果 baseUrl 变了（用户在配置页改了地址），自动销毁旧 WebView 并重建。
-     */
-    fun ensureCreated(baseUrl: String): JsBridge {
-        webView?.let { wv ->
-            if (currentBaseUrl == baseUrl) {
-                Log.i(TAG, "ensureCreated: returning EXISTING WebView, url=${wv.url}")
-                return jsBridge!!
-            }
-            // 地址变了——销毁旧的，重新创建
-            Log.i(TAG, "ensureCreated: URL changed ($currentBaseUrl → $baseUrl), recreating")
-            destroy()
-        }
-
-        Log.i(TAG, "ensureCreated: creating NEW WebView, baseUrl=$baseUrl")
-        val appCtx = LXPlayerApp.get()
-        jsBridge = JsBridge(webViewProvider = { webView })
-        val wv = createConfiguredWebView(appCtx).also { configure(it, jsBridge!!, baseUrl) }
-        webView = wv
-        currentBaseUrl = baseUrl
-        return jsBridge!!
-    }
-
-    /** 从父 View 中 detach（不销毁）。 */
-    fun detach() {
-        webView?.let { wv ->
-            Log.i(TAG, "detach: removing from parent")
-            (wv.parent as? ViewGroup)?.removeView(wv)
-        }
-    }
-
-    /** 彻底销毁 WebView（地址变更时调用）。 */
-    fun destroy() {
-        webView?.let { wv ->
-            Log.i(TAG, "destroy: destroying WebView")
-            (wv.parent as? ViewGroup)?.removeView(wv)
-            wv.destroy()
-        }
-        webView = null
-        jsBridge = null
-        currentBaseUrl = null
-    }
-}
-
-/**
- * 宿主 WebView：加载 lxserver web 播放器，注入 [JsBridge] 与 inject.js。
- *
- * @param baseUrl 完整播放器地址，如 http://192.168.1.10:9527/music
- * @param onReady WebView 就绪后回调，参数为控制桥（供系统媒体通知反向控制）。
- * @param onWebViewAvailable WebView 实例创建后回调，用于返回键等原生侧控制。
- */
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
 fun MusicWebView(
@@ -141,25 +59,75 @@ fun MusicWebView(
     AndroidView(
         modifier = modifier,
         factory = { ctx: Context ->
-            // 返回已存在的 WebView（或首次创建）
             val wv = WebViewHolder.ensureCreated(baseUrl).let { WebViewHolder.webView!! }
-            // 把 WebView 从上一个父 View 摘下来（如果有），然后 AndroidView 会自动 addView
             (wv.parent as? ViewGroup)?.removeView(wv)
             onWebViewAvailable(wv)
             onReady(jsBridge)
             wv
         },
-        // 不在 update 里做任何事——WebView 由全局单例管理
         update = { }
     )
 
-    // Composable dispose 时只 detach，不销毁
     DisposableEffect(Unit) {
         onDispose {
             WebViewHolder.detach()
         }
     }
 }
+
+
+object WebViewHolder {
+    private const val TAG = "MusicWebView"
+
+    var webView: WebView? = null
+        private set
+
+    var jsBridge: JsBridge? = null
+        private set
+
+    private var currentBaseUrl: String? = null
+
+    fun ensureCreated(baseUrl: String): JsBridge {
+        webView?.let { wv ->
+            if (currentBaseUrl == baseUrl) {
+                log("ensureCreated: returning EXISTING WebView, url=${wv.url}")
+                return jsBridge!!
+            }
+            
+            log("ensureCreated: URL changed ($currentBaseUrl → $baseUrl), recreating")
+            destroy()
+        }
+
+        log("ensureCreated: creating NEW WebView, baseUrl=$baseUrl")
+        val appCtx = LXPlayerApp.get()
+        jsBridge = JsBridge(webViewProvider = { webView })
+        val wv = createConfiguredWebView(appCtx).also { configure(it, jsBridge!!, baseUrl) }
+        webView = wv
+        currentBaseUrl = baseUrl
+        return jsBridge!!
+    }
+
+    fun detach() {
+        webView?.let { wv ->
+            log("detach: removing from parent")
+            (wv.parent as? ViewGroup)?.removeView(wv)
+        }
+    }
+
+    fun destroy() {
+        webView?.let { wv ->
+            log("destroy: destroying WebView")
+            (wv.parent as? ViewGroup)?.removeView(wv)
+            wv.destroy()
+        }
+        webView = null
+        jsBridge = null
+        currentBaseUrl = null
+    }
+}
+
+
+
 
 @SuppressLint("SetJavaScriptEnabled")
 private fun createConfiguredWebView(ctx: Context): WebView {
@@ -240,7 +208,7 @@ private fun injectScript(view: WebView) {
         view.evaluateJavascript(js, null)
     }.onFailure { Log.e("MusicWebView", "inject failed", it) }
 }
-*/
+
 
 
 
