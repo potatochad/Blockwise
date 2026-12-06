@@ -134,7 +134,8 @@ fun NavGraphBuilder.ScreenNav() {
 	}
 	
 	url("filterExtraWeb") { filterExtraWeb() }
-    
+
+	url("TestScreen") { TestScreen() }
 
     url("SettingsScreen") { SettingsScreen() }
     url("SettingsOtherScreen") { SettingsOtherScreen() }
