@@ -82,7 +82,8 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 
 
-class MainActivity : ComponentActivity() {
+@Composable
+fun TestScreen2() {
     private val notifPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { /* 结果不阻塞：用户拒绝也能播放，只是无通知 */ }
 
@@ -91,17 +92,11 @@ class MainActivity : ComponentActivity() {
     /** 记录上次 onStop 时的播放状态，onResume 时据此恢复。 */
     private var wasPlayingBeforeBackground: Boolean = false
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-
-        // 关键修复：让窗口内容绘制在系统栏（状态栏、导航栏）内部，避免 WebView 内容与系统栏重叠。
-        WindowCompat.setDecorFitsSystemWindows(window, true)
-
-        setContent {
-            val serverUrl by settings.serverUrl.collectAsState(initial = "")
-            val playerPath by settings.playerPath.collectAsState(initial = Settings.DEFAULT_PLAYER_PATH)
-            val scope = rememberCoroutineScope()
-            var showConfig by remember { mutableStateOf(false) }
+    
+    val serverUrl by settings.serverUrl.collectAsState(initial = "")
+    val playerPath by settings.playerPath.collectAsState(initial = Settings.DEFAULT_PLAYER_PATH)
+    val scope = rememberCoroutineScope()
+    var showConfig by remember { mutableStateOf(false) }
 
             // 显示配置页的条件：没有地址，或者用户手动点了设置按钮
             if (serverUrl.isEmpty() || showConfig) {
@@ -130,7 +125,6 @@ class MainActivity : ComponentActivity() {
                     onSettingsClick = { showConfig = true }
                 )
             }
-        }
 
         // 返回手势：仅处理播放页的 WebView 历史栈
         // 配置页的返回由 Compose 的 BackHandler 处理（优先级更高）
@@ -146,29 +140,6 @@ class MainActivity : ComponentActivity() {
 
         // 首次启动申请通知权限
         maybeRequestNotificationPermission()
-    }
-
-    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
-        super.onConfigurationChanged(newConfig)
-        val isDark = newConfig.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK ==
-                android.content.res.Configuration.UI_MODE_NIGHT_YES
-        android.util.Log.i("LXPlayer", "onConfigurationChanged: isDark=$isDark")
-
-        // 手动更新系统栏外观（configChanges="uiMode" 导致 Activity 不重建，theme 不会自动重应用）
-        val controller = WindowCompat.getInsetsController(window, window.decorView)
-        controller.isAppearanceLightStatusBars = !isDark   // 亮色 → 深色图标；暗色 → 浅色图标
-        controller.isAppearanceLightNavigationBars = !isDark
-
-        // 窗口背景也要手动切（系统栏透明，显示的就是 windowBackground）
-        val bg = if (isDark) 0xFF111827.toInt() else 0xFFF9FAFB.toInt()
-        window.decorView.setBackgroundColor(bg)
-
-        // 同步 Web 页面主题
-        webViewRef?.evaluateJavascript(
-            "if (window.setAppearance) { window.setAppearance('${if (isDark) "dark" else "light"}', false); };",
-            null
-        )
-    }
 
     private fun pathOrDefault(path: String): String =
         if (path.isBlank()) Settings.DEFAULT_PLAYER_PATH else path
@@ -183,13 +154,16 @@ class MainActivity : ComponentActivity() {
         controllerFuture = MediaController.Builder(this, sessionToken).buildAsync()
     }
 
+    /*
     override fun onStop() {
         super.onStop()
         // 记住后台前的播放状态
         wasPlayingBeforeBackground = PlaybackBridge.state.value.isPlaying
         android.util.Log.i("LXPlayer", "onStop: wasPlaying=$wasPlayingBeforeBackground")
     }
+    */
 
+    /*
     override fun onResume() {
         super.onResume()
         // 从后台回来时，如果之前在播放，主动恢复 audio 播放
@@ -227,6 +201,7 @@ class MainActivity : ComponentActivity() {
         controllerFuture = null
         webViewRef = null
     }
+    */
 
     private fun maybeRequestNotificationPermission() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
