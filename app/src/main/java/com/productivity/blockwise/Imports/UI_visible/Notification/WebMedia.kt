@@ -4,7 +4,6 @@
 
 package com.productivity.blockwise.Imports.UI_visible.Notification
 
-import android.webkit.WebView
 import android.webkit.JavascriptInterface
 import android.net.Uri
 import android.os.Handler
@@ -25,10 +24,8 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.common.Player
 import androidx.media3.common.SimpleBasePlayer
-import androidx.media3.common.util.UnstableApi
 import com.google.common.collect.ImmutableList
 import com.google.common.util.concurrent.Futures
-import com.google.common.util.concurrent.ListenableFuture
 import android.annotation.SuppressLint
 import android.content.Context
 import android.util.Log
@@ -39,7 +36,6 @@ import android.webkit.WebSettings
 import android.webkit.WebViewClient
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.AndroidView
 import android.Manifest
 import android.content.pm.PackageManager
