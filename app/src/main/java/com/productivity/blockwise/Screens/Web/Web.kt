@@ -31,7 +31,7 @@ fun Main(){
     
     WebProps.WebPointTimer()
 
-	// BlockingLogic(web)
+	BlockingLogic(web)
 
     LazyScreen(
         top = {
