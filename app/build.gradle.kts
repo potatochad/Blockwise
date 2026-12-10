@@ -66,7 +66,7 @@ ktlint {
 
 
 dependencies {
-    implementation("com.github.potatochad:LazyKotlin:1.0.2")
+    implementation("com.github.potatochad:LazyKotlin:1.0.3")
 
     // Media3
     implementation("androidx.media3:media3-common:1.11.1")
