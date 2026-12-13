@@ -31,6 +31,7 @@ import com.lazy.kotlin.AppLifecycle
 import com.lazy.kotlin.LazyKotlin
 
 
+
 fun CloseMyApp() {
     AppActivity.it?.finishAffinity()
 }
