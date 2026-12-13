@@ -201,6 +201,9 @@ fun InitAppState() {
 
         if (isNewDay()) newDay()
     }
+	AppState.onResume {
+		Vlog("Resumed Again")
+	}
 }
 
 suspend fun BackgroundWork(notifi: LazyNotification){
