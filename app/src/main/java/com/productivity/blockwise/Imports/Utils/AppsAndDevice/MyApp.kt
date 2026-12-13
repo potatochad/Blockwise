@@ -137,11 +137,6 @@ class AppUI : ComponentActivity() {
 			
         }
     }
-
-    override fun onResume() {
-        super.onResume()
-        // OnResume()
-    }
 	
 	override fun onDestroy() {
 		super.onDestroy()
@@ -150,13 +145,6 @@ class AppUI : ComponentActivity() {
 		if (AppActivity.it === this) {
 			AppActivity.it = null
 		}
-	}
-
-	// happens for small interruptions too (dialogs, permission screens, another Activity)
-	override fun onPause() {
-		super.onPause()
-		
-		OnLeaveApp()
 	}
 
 	override fun onNewIntent(intent: Intent) {
