@@ -190,7 +190,6 @@ fun OnLogsScreen() {
 fun InitAppState() {
     AppState
 		.onResume {
-			Vlog("App resumed")
 			DeviceGray(no)
 			Bar.leftApp = no
 
@@ -199,6 +198,9 @@ fun InitAppState() {
 		.onLeaveApp {
 			Bar.leftApp = yes
 			defaultScreen = "Main"
+		}
+		.onUI {
+			Vlog("onUI ran")
 		}
 }
 
