@@ -26,8 +26,6 @@ import com.productivity.blockwise.Imports.Utils.*
 import androidx.lifecycle.*
 import com.productivity.blockwise.Imports.UI_visible.*
 import java.lang.ref.WeakReference
-
-import com.lazy.kotlin.AppLifecycle
 import com.lazy.kotlin.LazyKotlin
 
 
@@ -99,6 +97,7 @@ class AppUI : ComponentActivity() {
 		WindowCompat.enableEdgeToEdge(window)
 
 		LazyKotlin.InitActivity(this)
+		InitAppState()
 		
 		AppActivity.it = this
 		App = this.applicationContext
