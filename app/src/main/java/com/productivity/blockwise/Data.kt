@@ -187,12 +187,6 @@ fun OnLogsScreen() {
 	Bar.appCrashed = no
 }
 
-fun OnLeaveApp(){
-	Bar.leftApp = yes
-	defaultScreen = "Main"
-	
-}
-
 fun InitAppState() {
     AppState
 		.onResume {
@@ -202,8 +196,9 @@ fun InitAppState() {
 
 			if (isNewDay()) newDay()
 		}
-		.onResume {
-			Vlog("Resumed Again")
+		.onLeaveApp {
+			Bar.leftApp = yes
+			defaultScreen = "Main"
 		}
 }
 
