@@ -193,7 +193,7 @@ fun OnLeaveApp(){
 	
 }
 
-AppLifecycle.onResume {
+AppLifecycle.onResume = {
 	Vlog("App resumed")
 	DeviceGray(no)
 	Bar.leftApp = no
