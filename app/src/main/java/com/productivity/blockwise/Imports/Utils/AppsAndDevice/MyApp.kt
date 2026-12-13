@@ -72,6 +72,9 @@ lateinit var appWorker: OneWorker
 class TheApp : Application() {
     override fun onCreate() {
         super.onCreate()
+
+		LazyKotlin.Init(this)
+		
         App = this
 		appWorker = OneWorker()
 
@@ -111,6 +114,9 @@ class AppUI : ComponentActivity() {
 		
 
         setContent { 
+			LazyKotlin.InitOnSetContent()
+
+			
 			AppDensity = LocalDensity.current.density
 			scope = rememberCoroutineScope()
 
