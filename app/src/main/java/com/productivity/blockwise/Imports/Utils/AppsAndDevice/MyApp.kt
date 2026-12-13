@@ -96,6 +96,8 @@ class AppUI : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
 		WindowCompat.enableEdgeToEdge(window)
+
+		LazyKotlin.InitActivity(this)
 		
 		AppActivity.it = this
 		App = this.applicationContext
