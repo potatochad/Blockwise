@@ -118,6 +118,7 @@ class AppUI : ComponentActivity() {
         setContent { 
 			LazyKotlin.InitOnSetContent()
 
+			Vlog("AFTER init ran")
 			
 			AppDensity = LocalDensity.current.density
 			scope = rememberCoroutineScope()
