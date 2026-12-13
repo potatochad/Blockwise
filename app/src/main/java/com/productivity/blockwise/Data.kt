@@ -193,12 +193,14 @@ fun OnLeaveApp(){
 	
 }
 
-AppState.onResume {
-	Vlog("App resumed")
-	DeviceGray(no)
-	Bar.leftApp = no
+fun InitAppState() {
+    AppState.onResume {
+        Vlog("App resumed")
+        DeviceGray(no)
+        Bar.leftApp = no
 
-	if (isNewDay()) newDay()
+        if (isNewDay()) newDay()
+    }
 }
 
 suspend fun BackgroundWork(notifi: LazyNotification){
