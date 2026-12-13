@@ -27,7 +27,7 @@ import androidx.lifecycle.*
 import com.productivity.blockwise.Imports.UI_visible.*
 import java.lang.ref.WeakReference
 
-import com.lazy.kotlin.OnNewIntent
+import com.lazy.kotlin.AppLifecycle
 import com.lazy.kotlin.LazyKotlin
 
 
