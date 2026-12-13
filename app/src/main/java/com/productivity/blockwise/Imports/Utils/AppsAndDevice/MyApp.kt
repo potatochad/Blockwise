@@ -27,9 +27,8 @@ import androidx.lifecycle.*
 import com.productivity.blockwise.Imports.UI_visible.*
 import java.lang.ref.WeakReference
 
-import com.lazy.kotlin.*
-import com.lazy.kotlin.utils.*
-
+import com.lazy.kotlin.OnNewIntent
+import com.lazy.kotlin.LazyKotlin
 
 
 fun CloseMyApp() {
