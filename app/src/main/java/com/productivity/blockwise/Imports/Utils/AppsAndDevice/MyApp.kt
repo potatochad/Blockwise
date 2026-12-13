@@ -140,7 +140,7 @@ class AppUI : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
-        OnResume()
+        // OnResume()
     }
 	
 	override fun onDestroy() {
