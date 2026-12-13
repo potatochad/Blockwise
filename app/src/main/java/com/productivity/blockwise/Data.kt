@@ -25,7 +25,7 @@ import com.productivity.blockwise.Screens.Web.*
 import androidx.compose.ui.graphics.Color
 import kotlinx.coroutines.delay
 import com.productivity.blockwise.Imports.UI_visible.Notification.*
-import com.lazy.kotlin.AppLifecycle
+import com.lazy.kotlin.AppState
 
 /*! NEVER move bar and lists to another FOLDER, or other file
 aka....got some functions in datatools, that though a bit tantrum...
@@ -193,7 +193,7 @@ fun OnLeaveApp(){
 	
 }
 
-AppLifecycle.onResume = {
+AppState.onResume {
 	Vlog("App resumed")
 	DeviceGray(no)
 	Bar.leftApp = no
