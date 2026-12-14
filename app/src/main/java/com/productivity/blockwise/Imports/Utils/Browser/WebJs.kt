@@ -3,7 +3,6 @@
 package com.productivity.blockwise.Imports.Utils.Browser
 
 import com.productivity.blockwise.Imports.UI_visible.Notification.*
-import com.productivity.blockwise.Imports.Utils.Log.*
 import com.productivity.blockwise.Imports.Utils.*
 import com.productivity.blockwise.Imports.UI_visible.*
 import com.productivity.blockwise.Imports.Utils.ToX.*
@@ -13,6 +12,7 @@ import kotlinx.coroutines.*
 import org.json.*
 import android.net.*
 import com.lazy.kotlin.appScope
+import com.lazy.kotlin.utils.log.*
 
 
 //RUNS BEFORE PAGE LOADS
