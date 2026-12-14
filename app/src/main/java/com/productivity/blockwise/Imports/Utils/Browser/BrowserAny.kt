@@ -2,7 +2,6 @@ package com.productivity.blockwise.Imports.Utils.Browser
 
 import com.productivity.blockwise.R
 import com.productivity.blockwise.Imports.Utils.SaveData.List.*
-import com.productivity.blockwise.Imports.Utils.Log.*
 import com.productivity.blockwise.Imports.Utils.Generic_list.*
 import com.productivity.blockwise.Imports.Utils.SaveData.*
 import com.productivity.blockwise.Imports.Utils.AppsAndDevice.*
@@ -27,6 +26,7 @@ import android.view.LayoutInflater
 import com.productivity.blockwise.Imports.Utils.String.*
 import java.io.ByteArrayInputStream
 import com.productivity.blockwise.Imports.Utils.NavControl.*
+import com.lazy.kotlin.utils.log.*
 
 
 @SuppressLint("SetJavaScriptEnabled")
