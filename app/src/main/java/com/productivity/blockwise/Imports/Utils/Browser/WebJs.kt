@@ -12,7 +12,7 @@ import com.productivity.blockwise.*
 import kotlinx.coroutines.*
 import org.json.*
 import android.net.*
-import com.lazy.kotlin.appNonUIScope
+import com.lazy.kotlin.appScope
 
 
 //RUNS BEFORE PAGE LOADS
