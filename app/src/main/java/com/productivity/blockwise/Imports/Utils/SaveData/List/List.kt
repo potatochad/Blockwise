@@ -10,7 +10,6 @@ package com.productivity.blockwise.Imports.Utils.SaveData.List
 //Doesnt save in order (of like index, completly ignores that), it doesnt onBuild in orderrr. not 1,2,3 indexes, but 5,1,3
 import com.productivity.blockwise.Imports.Utils.VarVal.*
 import com.productivity.blockwise.Imports.Utils.SaveData.*
-import com.productivity.blockwise.Imports.Utils.Log.*
 import com.productivity.blockwise.Imports.Utils.Generic_list.*
 import com.productivity.blockwise.Imports.Utils.*
 import com.productivity.blockwise.Imports.Utils.AppsAndDevice.*
@@ -18,6 +17,7 @@ import androidx.compose.runtime.*
 import com.productivity.blockwise.*
 import kotlin.collections.*
 import com.lazy.kotlin.appNonUIScope
+import com.lazy.kotlin.utils.log.*
 
 
 fun < T : EasySave> TrackList(
