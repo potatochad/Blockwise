@@ -40,6 +40,7 @@ import androidx.compose.ui.text.*
 import android.os.Looper
 import kotlinx.coroutines.flow.MutableStateFlow
 import com.lazy.kotlin.scope
+import com.lazy.kotlin.appScope
 
 
 fun <T> mStateFlow(value: T) = MutableStateFlow(value)
