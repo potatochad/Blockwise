@@ -19,6 +19,7 @@ import com.google.maps.android.compose.*
 import kotlin.math.*
 import android.graphics.*
 import com.productivity.blockwise.Imports.Utils.Browser.*
+import com.lazy.kotlin.AppDensity
 
 
 @Suppress("UNCHECKED_CAST")
