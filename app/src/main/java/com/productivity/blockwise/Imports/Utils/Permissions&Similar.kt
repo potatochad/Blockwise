@@ -1,6 +1,5 @@
 package com.productivity.blockwise.Imports.Utils
 
-import com.productivity.blockwise.Imports.Utils.Log.*
 import com.productivity.blockwise.Imports.Utils.AppsAndDevice.*
 import timber.log.Timber
 import android.app.*
