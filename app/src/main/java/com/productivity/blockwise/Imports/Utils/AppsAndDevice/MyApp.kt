@@ -37,19 +37,6 @@ fun CloseMyApp() {
 }
 
 
-//!!difficult to use ON PURPOSE. Activity should be used only when necessary
-//*component activity, same as activity, just more UI features*
-object AppActivity {
-    private var activityRef: WeakReference<ComponentActivity>? = null
-
-    var it: ComponentActivity?
-        get() = activityRef?.get()
-        set(value) {
-            activityRef = value?.let { WeakReference(it) }
-        }
-}
-
-
 lateinit var AppNav: NavHostController
 lateinit var permission: ActivityResultLauncher<Str>
 
@@ -85,8 +72,6 @@ class AppUI : ComponentActivity() {
 		LazyKotlin.InitActivity(this)
 		InitAppState()
 		
-		AppActivity.it = this
-		
 		permission = registerForActivityResult(
             ActivityResultContracts.RequestPermission()
         ) { granted ->
@@ -113,14 +98,6 @@ class AppUI : ComponentActivity() {
         }
     }
 	
-	override fun onDestroy() {
-		super.onDestroy()
-
-		// prevents accidentally clearing a newer Activity.
-		if (AppActivity.it === this) {
-			AppActivity.it = null
-		}
-	}
 
 	override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
