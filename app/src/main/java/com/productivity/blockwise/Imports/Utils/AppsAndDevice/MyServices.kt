@@ -17,6 +17,8 @@ import android.os.IBinder
 import androidx.media.session.MediaButtonReceiver
 import android.support.v4.media.session.MediaSessionCompat
 import kotlinx.coroutines.flow.collectLatest
+import com.lazy.kotlin.appScope
+
 
 
 class BackgroundAudio : MediaSessionService() {
