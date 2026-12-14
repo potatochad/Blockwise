@@ -1,8 +1,8 @@
 package com.productivity.blockwise.Imports.Utils.Browser
 
-import com.productivity.blockwise.Imports.Utils.Log.*
 import com.productivity.blockwise.Imports.Utils.*
 import org.json.*
+import com.lazy.kotlin.utils.log.*
 
 
 class WebMedia(
