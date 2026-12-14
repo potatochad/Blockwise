@@ -10,6 +10,10 @@ import androidx.compose.ui.unit.*
 import androidx.compose.foundation.lazy.*
 import com.productivity.blockwise.Imports.UI_visible.*
 import androidx.compose.material3.*
+import com.lazy.kotlin.AppH
+import com.lazy.kotlin.AppW
+
+
 
 @Composable
 fun LogsScreen() {
