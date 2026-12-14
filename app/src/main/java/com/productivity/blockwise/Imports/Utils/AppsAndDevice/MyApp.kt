@@ -84,8 +84,6 @@ class AppUI : ComponentActivity() {
 			AppNav = rememberNavController()
 			AppLazyH = AppH - Device.bottomBarHeight()
 
-			Bar.userLocation = toLatLng(Bar.userLatLng)
-			
 			BottomAppBarPadding{
 				AppContent()
 			}
