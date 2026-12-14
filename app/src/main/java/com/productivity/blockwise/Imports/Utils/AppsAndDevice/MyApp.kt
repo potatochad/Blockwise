@@ -29,6 +29,7 @@ import java.lang.ref.WeakReference
 import com.lazy.kotlin.LazyKotlin
 import com.lazy.kotlin.AppH
 import com.lazy.kotlin.AppW
+import com.lazy.kotlin.scope
 
 
 fun CloseMyApp() {
@@ -64,7 +65,6 @@ class TheApp : Application() {
 		LazyKotlin.Init(this)
 		
         App = this
-		appWorker = OneWorker()
 
 		try {
 			AppCrash.printLastCrash(this)
@@ -90,8 +90,6 @@ class AppUI : ComponentActivity() {
 		
 		AppActivity.it = this
 		App = this.applicationContext
-		appScope = lifecycleScope
-		appNonUIScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 		
 		permission = registerForActivityResult(
             ActivityResultContracts.RequestPermission()
@@ -106,8 +104,6 @@ class AppUI : ComponentActivity() {
 
         setContent { 
 			LazyKotlin.InitOnSetContent()
-			
-			scope = rememberCoroutineScope()
 
 			AppNav = rememberNavController()
 			AppLazyH = AppH - Device.bottomBarHeight()
