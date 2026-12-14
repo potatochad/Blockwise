@@ -56,15 +56,6 @@ lateinit var permission: ActivityResultLauncher<Str>
 var AppLazyH by mState(0.dp)
 val AppPkg = "com.productivity.blockwise"
 
-//lives as long as compose: not recommended
-lateinit var scope: CoroutineScope
-
-//app scope (default), main thread
-lateinit var appScope: CoroutineScope
-
-lateinit var appNonUIScope: CoroutineScope
-lateinit var appWorker: OneWorker
-
 
 class TheApp : Application() {
     override fun onCreate() {
