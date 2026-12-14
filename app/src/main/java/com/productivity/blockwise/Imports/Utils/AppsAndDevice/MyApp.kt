@@ -32,7 +32,6 @@ import com.lazy.kotlin.AppW
 import com.lazy.kotlin.scope
 
 
-lateinit var AppNav: NavHostController
 lateinit var permission: ActivityResultLauncher<Str>
 
 var AppLazyH by mState(0.dp)
@@ -75,13 +74,10 @@ class AppUI : ComponentActivity() {
 		
 		HandleIntent(intent)
 		
-		AppStart_beforeUI()
-		
 
         setContent { 
 			LazyKotlin.InitOnSetContent()
 
-			AppNav = rememberNavController()
 			AppLazyH = AppH - Device.bottomBarHeight()
 
 			BottomAppBarPadding{
@@ -96,6 +92,4 @@ class AppUI : ComponentActivity() {
         super.onNewIntent(intent)
         HandleIntent(intent)
 	}
-
-	
 }
