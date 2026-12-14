@@ -12,6 +12,8 @@ import kotlin.collections.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import org.mozilla.javascript.Context
+import com.lazy.kotlin.scope
+
 
 
 class LazyBatch(
