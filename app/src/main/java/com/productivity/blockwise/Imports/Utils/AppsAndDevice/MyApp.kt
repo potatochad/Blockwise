@@ -27,7 +27,8 @@ import androidx.lifecycle.*
 import com.productivity.blockwise.Imports.UI_visible.*
 import java.lang.ref.WeakReference
 import com.lazy.kotlin.LazyKotlin
-
+import com.lazy.kotlin.AppH
+import com.lazy.kotlin.AppW
 
 
 fun CloseMyApp() {
@@ -118,8 +119,6 @@ class AppUI : ComponentActivity() {
 			scope = rememberCoroutineScope()
 
 			AppNav = rememberNavController()
-			AppH = LocalConfiguration.current.screenHeightDp.dp
-			AppW = LocalConfiguration.current.screenWidthDp.dp
 			AppLazyH = AppH - Device.bottomBarHeight()
 
 			Bar.userLocation = toLatLng(Bar.userLatLng)
