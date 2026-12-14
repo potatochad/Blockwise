@@ -1,6 +1,5 @@
 package com.productivity.blockwise 
 
-import com.productivity.blockwise.Imports.Utils.Log.*
 import com.productivity.blockwise.Imports.Utils.SaveData.*
 import com.productivity.blockwise.Imports.Utils.AppsAndDevice.*
 import com.productivity.blockwise.Imports.Utils.NavControl.*
@@ -27,6 +26,7 @@ import kotlinx.coroutines.delay
 import com.productivity.blockwise.Imports.UI_visible.Notification.*
 import com.lazy.kotlin.AppState
 import com.lazy.kotlin.AppNav
+import com.lazy.kotlin.utils.log.*
 
 /*! NEVER move bar and lists to another FOLDER, or other file
 aka....got some functions in datatools, that though a bit tantrum...
@@ -228,7 +228,7 @@ fun AppStart() {
 			// DoJs = "var x = 5; x = 6;"
 		}
 		
-		getMyAppLogs()
+		getMyAppLogs { Bar.logs.add(it) }
 	}
 
 	LazyMenu { Menu() }
