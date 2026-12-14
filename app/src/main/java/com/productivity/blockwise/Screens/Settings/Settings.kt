@@ -2,7 +2,6 @@ package com.productivity.blockwise.Screens.Settings
 
 import com.lazy.kotlin.utils.log.*
 import com.lazy.kotlin.utils.apps.CloseMyApp
-import com.productivity.blockwise.Imports.Utils.Log.*
 import com.productivity.blockwise.Imports.Utils.SaveData.*
 import com.productivity.blockwise.Imports.Utils.AppsAndDevice.*
 import com.productivity.blockwise.Imports.Utils.NavControl.*
