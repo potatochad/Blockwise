@@ -14,6 +14,7 @@ import androidx.annotation.RequiresApi
 import androidx.navigation.*
 import com.productivity.blockwise.Imports.Utils.*
 import androidx.navigation.compose.*
+import com.lazy.kotlin.AppNav
 
 
 typealias Nav = NavHostController
