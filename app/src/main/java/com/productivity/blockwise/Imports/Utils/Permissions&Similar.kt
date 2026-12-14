@@ -24,6 +24,8 @@ import com.lazy.kotlin.App
 import com.lazy.kotlin.AppActivity
 import com.lazy.kotlin.pkgMyApp
 import com.lazy.kotlin.permission
+import com.lazy.kotlin.utils.log.*
+
 
 
 class MyAdminReceiver : DeviceAdminReceiver()
