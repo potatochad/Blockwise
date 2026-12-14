@@ -10,6 +10,8 @@ import kotlin.collections.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import com.productivity.blockwise.Imports.Utils.*
+import com.lazy.kotlin.App
+
 
 
 fun encrypt(text: Str, key: Int) = text.map { (it.code + key).toChar() }.joinToString("")           
