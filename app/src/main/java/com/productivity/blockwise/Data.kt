@@ -199,9 +199,6 @@ fun InitAppState() {
 			Bar.leftApp = yes
 			defaultScreen = "Main"
 		}
-		.onUI {
-			Vlog("onUI ran")
-		}
 }
 
 suspend fun BackgroundWork(notifi: LazyNotification){
