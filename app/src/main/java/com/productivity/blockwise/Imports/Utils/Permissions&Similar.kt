@@ -21,6 +21,7 @@ import android.app.admin.DeviceAdminReceiver
 import android.accessibilityservice.AccessibilityServiceInfo
 import android.view.accessibility.AccessibilityManager
 import com.lazy.kotlin.App
+import com.lazy.kotlin.AppActivity
 
 
 class MyAdminReceiver : DeviceAdminReceiver()
