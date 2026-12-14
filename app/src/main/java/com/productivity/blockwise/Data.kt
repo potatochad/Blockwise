@@ -171,13 +171,6 @@ fun HandleIntent(intent: Intent){
 }
 
 
-@RequiresApi(Build.VERSION_CODES.O)
-fun AppStart_beforeUI() {
-	//ignore, must be
-	NotificationChannel() 
-
-	
-}
 
 fun MainStart() {
 
@@ -220,6 +213,9 @@ suspend fun BackgroundWork(notifi: LazyNotification){
 
 @Composable
 fun AppStart() {
+	NotificationChannel() 
+
+	
 	Keyboard.track()
 	AppFocus.track()
 
