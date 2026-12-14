@@ -32,11 +32,6 @@ import com.lazy.kotlin.AppW
 import com.lazy.kotlin.scope
 
 
-fun CloseMyApp() {
-    AppActivity.it?.finishAffinity()
-}
-
-
 lateinit var AppNav: NavHostController
 lateinit var permission: ActivityResultLauncher<Str>
 
