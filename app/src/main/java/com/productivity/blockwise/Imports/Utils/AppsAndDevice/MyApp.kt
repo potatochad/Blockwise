@@ -32,7 +32,6 @@ import com.lazy.kotlin.AppW
 import com.lazy.kotlin.scope
 
 
-lateinit var permission: ActivityResultLauncher<Str>
 var AppLazyH by mState(0.dp)
 
 
@@ -48,6 +47,7 @@ class TheApp : Application() {
 		} catch(e: Exception){
 			Vlog("Logs crashed: ${e.message}")
 		}
+		
     }
 }
 
@@ -60,12 +60,6 @@ class AppUI : ComponentActivity() {
 
 		LazyKotlin.InitActivity(this)
 		InitAppState()
-		
-		permission = registerForActivityResult(
-            ActivityResultContracts.RequestPermission()
-        ) { granted ->
-            log("permission granted?: $granted")
-		}
 		
 		HandleIntent(intent)
 		
@@ -85,6 +79,7 @@ class AppUI : ComponentActivity() {
 
 	override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+		
         HandleIntent(intent)
 	}
 }
