@@ -15,6 +15,7 @@ import android.os.*
 import android.view.*
 import android.widget.*
 import androidx.core.app.*
+import com.lazy.kotlin.App
 
 
 typealias NotificationBuilder = NotificationCompat.Builder
