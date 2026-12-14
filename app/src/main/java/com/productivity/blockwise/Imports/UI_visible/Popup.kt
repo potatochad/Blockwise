@@ -17,6 +17,7 @@ import androidx.compose.ui.input.pointer.*
 import com.productivity.blockwise.Imports.Utils.*
 import android.content.*
 import android.provider.*
+import com.lazy.kotlin.App
 
 
 @Composable
