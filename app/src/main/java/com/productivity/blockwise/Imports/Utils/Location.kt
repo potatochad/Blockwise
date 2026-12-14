@@ -21,6 +21,9 @@ import com.google.android.gms.location.LocationRequest
 import com.google.maps.android.compose.*
 import com.google.maps.android.*
 import com.productivity.blockwise.Imports.UI_visible.*
+import com.lazy.kotlin.App
+
+
 
 typealias Marker = MarkerState
 val Marker.it: LatLng
