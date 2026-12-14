@@ -5,7 +5,7 @@
 package com.productivity.blockwise.Imports.Utils.Log
 
 import com.productivity.blockwise.Bar
-import com.productivity.blockwise.Imports.Utils.AppsAndDevice.App
+import com.lazy.kotlin.App
 
 import android.os.*
 import android.util.*
@@ -13,6 +13,7 @@ import android.widget.Toast
 import java.io.BufferedReader
 import java.io.File
 import java.io.InputStreamReader
+
 
 
 fun Any?.vlog(x: String) = Vlog("$x: [ $this ]", 800)
