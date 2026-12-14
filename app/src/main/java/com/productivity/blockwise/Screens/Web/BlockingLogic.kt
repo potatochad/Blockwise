@@ -5,6 +5,8 @@ import com.productivity.blockwise.Imports.Utils.NavControl.*
 import com.productivity.blockwise.Imports.Utils.String.*
 import com.productivity.blockwise.*
 import com.productivity.blockwise.Imports.Utils.Browser.*
+import com.lazy.kotlin.utils.log.*
+
 
 
 fun BlockingLogic(web: WebController){
