@@ -119,6 +119,7 @@ class AppUI : ComponentActivity() {
 			LazyKotlin.InitOnSetContent()
 			
 			AppDensity = com.lazy.kotlin.AppDensity
+			Vlog("AppDensity: $AppDensity")
 			scope = rememberCoroutineScope()
 
 			AppNav = rememberNavController()
