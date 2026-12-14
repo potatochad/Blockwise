@@ -33,9 +33,7 @@ import com.lazy.kotlin.scope
 
 
 lateinit var permission: ActivityResultLauncher<Str>
-
 var AppLazyH by mState(0.dp)
-val AppPkg = "com.productivity.blockwise"
 
 
 class TheApp : Application() {
@@ -54,9 +52,6 @@ class TheApp : Application() {
 }
 
 
-
-
-	
 class AppUI : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
