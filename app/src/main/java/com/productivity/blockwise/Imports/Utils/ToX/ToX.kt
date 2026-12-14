@@ -20,6 +20,7 @@ import kotlin.math.*
 import android.graphics.*
 import com.productivity.blockwise.Imports.Utils.Browser.*
 import com.lazy.kotlin.AppDensity
+import com.lazy.kotlin.App
 
 
 @Suppress("UNCHECKED_CAST")
