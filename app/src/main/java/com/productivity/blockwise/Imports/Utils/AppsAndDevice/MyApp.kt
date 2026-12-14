@@ -55,7 +55,6 @@ lateinit var permission: ActivityResultLauncher<Str>
 var AppH by mState(0.dp)
 var AppW by mState(0.dp)
 var AppLazyH by mState(0.dp)
-var AppDensity by mState(0f)
 val AppPkg = "com.productivity.blockwise"
 
 //lives as long as compose: not recommended
