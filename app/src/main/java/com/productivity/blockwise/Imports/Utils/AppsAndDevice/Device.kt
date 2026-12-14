@@ -13,6 +13,7 @@ import com.productivity.blockwise.Imports.Utils.*
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.provider.Settings
+import com.lazy.kotlin.App
 
 
 
