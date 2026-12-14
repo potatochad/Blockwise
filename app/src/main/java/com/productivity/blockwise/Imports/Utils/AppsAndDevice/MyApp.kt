@@ -41,14 +41,6 @@ class TheApp : Application() {
         super.onCreate()
 
 		LazyKotlin.Init(this)
-
-		try {
-			AppCrash.printLastCrash(this)
-			AppCrash.install(this)
-		} catch(e: Exception){
-			Vlog("Logs crashed: ${e.message}")
-		}
-		
     }
 }
 
