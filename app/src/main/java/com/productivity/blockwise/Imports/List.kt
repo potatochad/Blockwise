@@ -11,6 +11,9 @@ import androidx.compose.runtime.Composable
 import android.content.Intent
 import android.content.pm.*
 import kotlin.reflect.*
+import com.lazy.kotlin.App
+
+
 
 fun UIStrBuilder.correctStr(text: Str, correctUntil: Int) {
     for (i in text.indices) {
