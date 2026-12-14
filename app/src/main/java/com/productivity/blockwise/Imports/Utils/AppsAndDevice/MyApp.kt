@@ -30,6 +30,7 @@ import com.lazy.kotlin.LazyKotlin
 import com.lazy.kotlin.AppH
 import com.lazy.kotlin.AppW
 import com.lazy.kotlin.scope
+import com.lazy.kotlin.utils.log.
 
 
 var AppLazyH by mState(0.dp)
