@@ -15,7 +15,7 @@ import com.google.common.util.concurrent.ListenableFuture
 import android.net.Uri
 import androidx.media3.common.Player
 import com.productivity.blockwise.Imports.UI_visible.*
-
+import com.lazy.kotlin.App
 
 
 
