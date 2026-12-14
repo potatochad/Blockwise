@@ -8,6 +8,7 @@ import com.productivity.blockwise.Imports.Utils.String.*
 import kotlinx.coroutines.*
 import kotlin.collections.*
 import com.productivity.blockwise.Imports.Utils.*
+import com.lazy.kotlin.appNonUIScope
 
 
 class VarInfoWorker(val varsStr: Str){
