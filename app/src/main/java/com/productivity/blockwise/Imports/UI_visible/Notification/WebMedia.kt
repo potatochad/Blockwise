@@ -77,6 +77,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.platform.LocalContext
 import androidx.activity.OnBackPressedCallback
 import com.lazy.kotlin.scope
+import com.lazy.kotlin.App
 
 
 
