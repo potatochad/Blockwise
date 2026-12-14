@@ -50,7 +50,6 @@ object AppActivity {
 }
 
 
-lateinit var App: Context
 lateinit var AppNav: NavHostController
 lateinit var permission: ActivityResultLauncher<Str>
 
@@ -63,8 +62,6 @@ class TheApp : Application() {
         super.onCreate()
 
 		LazyKotlin.Init(this)
-		
-        App = this
 
 		try {
 			AppCrash.printLastCrash(this)
@@ -89,7 +86,6 @@ class AppUI : ComponentActivity() {
 		InitAppState()
 		
 		AppActivity.it = this
-		App = this.applicationContext
 		
 		permission = registerForActivityResult(
             ActivityResultContracts.RequestPermission()
