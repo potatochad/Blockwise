@@ -1,6 +1,5 @@
 package com.productivity.blockwise.Imports.Utils
 
-import com.productivity.blockwise.Imports.Utils.Log.*
 import com.productivity.blockwise.Imports.Utils.AppsAndDevice.*
 import com.productivity.blockwise.Imports.Utils.ToX.*
 import com.productivity.blockwise.Imports.Utils.VarVal.*
@@ -14,6 +13,7 @@ import androidx.compose.runtime.getValue
 import org.mozilla.javascript.Context
 import com.lazy.kotlin.scope
 import com.lazy.kotlin.appScope
+import com.lazy.kotlin.utils.log.*
 
 
 
