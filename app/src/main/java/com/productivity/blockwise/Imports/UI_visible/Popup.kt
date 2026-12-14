@@ -2,7 +2,6 @@
 
 package com.productivity.blockwise.Imports.UI_visible
 
-import com.productivity.blockwise.Imports.Utils.Log.*
 import com.productivity.blockwise.Imports.Utils.AppsAndDevice.*
 import com.productivity.blockwise.Imports.Utils.NavControl.*
 import androidx.compose.runtime.*
@@ -18,6 +17,7 @@ import com.productivity.blockwise.Imports.Utils.*
 import android.content.*
 import android.provider.*
 import com.lazy.kotlin.App
+import com.lazy.kotlin.utils.log.*
 
 
 @Composable
