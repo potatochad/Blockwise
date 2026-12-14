@@ -52,8 +52,6 @@ lateinit var App: Context
 lateinit var AppNav: NavHostController
 lateinit var permission: ActivityResultLauncher<Str>
 
-var AppH by mState(0.dp)
-var AppW by mState(0.dp)
 var AppLazyH by mState(0.dp)
 val AppPkg = "com.productivity.blockwise"
 
