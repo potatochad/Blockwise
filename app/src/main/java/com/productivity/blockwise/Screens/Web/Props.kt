@@ -19,7 +19,7 @@ import androidx.compose.foundation.shape.CircleShape
 import com.productivity.blockwise.Imports.Utils.Browser.*
 import android.webkit.WebResourceRequest
 import com.productivity.blockwise.Imports.Utils.AppsAndDevice.*
-
+import com.lazy.kotlin.utils.log.*
 
 @Composable
 fun Menu() {
