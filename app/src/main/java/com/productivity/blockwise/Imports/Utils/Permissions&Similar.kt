@@ -22,6 +22,7 @@ import android.accessibilityservice.AccessibilityServiceInfo
 import android.view.accessibility.AccessibilityManager
 import com.lazy.kotlin.App
 import com.lazy.kotlin.AppActivity
+import com.lazy.kotlin.pkgMyApp
 
 
 class MyAdminReceiver : DeviceAdminReceiver()
@@ -301,7 +302,7 @@ fun AccessibilityPermission() {
 
 fun isBatteryOptimizationDisabled(): Bool {
     val pm = App.getSystemService(PowerManager::class.java)
-    return pm.isIgnoringBatteryOptimizations(AppPkg)
+    return pm.isIgnoringBatteryOptimizations(pkgMyApp)
 }
 
 fun isUsageP_Enabled(): Bool {
@@ -309,7 +310,7 @@ fun isUsageP_Enabled(): Bool {
     return appOps.checkOpNoThrow(
 		AppOpsManager.OPSTR_GET_USAGE_STATS,
         Process.myUid(),
-        AppPkg,
+        pkgMyApp,
     ) == AppOpsManager.MODE_ALLOWED
 }
 
@@ -317,7 +318,7 @@ fun isUsageP_Enabled(): Bool {
 fun isNotificationEnabled(): Bool {
      return NotificationManagerCompat
         .getEnabledListenerPackages(App)
-        .contains(AppPkg)
+        .contains(pkgMyApp)
 }
 
 
