@@ -1,6 +1,5 @@
 package com.productivity.blockwise.Imports.Utils.Generic_list
 
-import com.productivity.blockwise.Imports.Utils.Log.*
 import com.productivity.blockwise.Imports.Utils.String.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.snapshots.SnapshotStateList
@@ -13,6 +12,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import kotlinx.serialization.*
 import com.productivity.blockwise.Imports.Utils.*
+import com.lazy.kotlin.utils.log.*
+
 
 
 inline fun <T, R : Comparable<R>> Iterable<T>.max(selector: (T) -> R): R? =
