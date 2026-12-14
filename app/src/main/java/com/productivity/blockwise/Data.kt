@@ -224,7 +224,8 @@ fun AppStart() {
 	AppFocus.track()
 
 	RunOnce {
-		
+		Bar.userLocation = toLatLng(Bar.userLatLng)
+			
 		Bar.waits.each{
 			it.end
 			// DoJs = "var x = 5; x = 6;"
