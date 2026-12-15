@@ -1,6 +1,5 @@
 package com.productivity.blockwise.Screens.Web
 
-import com.productivity.blockwise.Imports.Utils.NavControl.*
 import com.productivity.blockwise.Imports.Utils.String.*
 import androidx.compose.foundation.layout.*
 import com.productivity.blockwise.*
@@ -14,6 +13,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import com.productivity.blockwise.Screens.*
 import com.productivity.blockwise.Imports.Utils.Browser.*
+import com.lazy.kotlin.utils.navigation.*
+
 
 
 @Composable
