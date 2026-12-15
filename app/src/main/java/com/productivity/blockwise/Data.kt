@@ -28,6 +28,7 @@ import com.lazy.kotlin.AppState
 import com.lazy.kotlin.AppNav
 import com.lazy.kotlin.utils.log.getMyAppLogs
 import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.utils.navigation.*
 
 /*! NEVER move bar and lists to another FOLDER, or other file
 aka....got some functions in datatools, that though a bit tantrum...
@@ -126,31 +127,6 @@ data class txtLine(
 
 
 
-fun NavGraphBuilder.ScreenNav() {
-    //Main—StartDestination    
-    url("Main") { Main() }
-    url("WebKeywords") { WebKeywords() }
-	url("WebHome") { WebHome() }
-	url("WebWordConfigure/{WordId}") { 
-		var x: Str = it.url("WordId") ?: ""
-		WebWordConfigure(x) 
-	}
-	
-	url("filterExtraWeb") { filterExtraWeb() }
-
-	url("TestScreen") { TestScreen() }
-
-    url("SettingsScreen") { SettingsScreen() }
-    url("SettingsOtherScreen") { SettingsOtherScreen() }
-	url("LogsScreen") { LogsScreen() }
-
-	// popups ‼️Nav back on close
-	popup("AllowAppUsage") { AllowAppUsage() }
-}
-
-
-
-
 @Composable
 fun AppContent() {
 	LazyTheme {
@@ -223,18 +199,38 @@ fun AppStart() {
 
 	RunOnce {
 		Bar.userLocation = toLatLng(Bar.userLatLng)
-			
-		Bar.waits.each{
-			it.end
-			// DoJs = "var x = 5; x = 6;"
-		}
-		
 		getMyAppLogs { Bar.logs.add(it) }
+		
+			
+		NavGraph {
+			url("Main") { Main() }
+		
+			url("WebKeywords") { WebKeywords() }
+			url("WebHome") { WebHome() }
+			url("WebWordConfigure/{WordId}") { 
+				var x: Str = it.url("WordId") ?: ""
+				WebWordConfigure(x) 
+			}
+	
+			url("filterExtraWeb") { filterExtraWeb() }
+
+			url("TestScreen") { TestScreen() }
+
+			url("SettingsScreen") { SettingsScreen() }
+			url("SettingsOtherScreen") { SettingsOtherScreen() }
+			url("LogsScreen") { LogsScreen() }
+
+			// popups ‼️Nav back on close
+			popup("AllowAppUsage") { AllowAppUsage() }
+		}
 	}
 
 	LazyMenu { Menu() }
 	
-    MyNavGraph(navController = AppNav)
+
+	NavScreen()
+
+	
 }
 
 
