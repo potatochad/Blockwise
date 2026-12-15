@@ -14,6 +14,7 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.provider.Settings
 import com.lazy.kotlin.App
+import com.lazy.kotlin.utils.log.*
 
 
 
