@@ -4,12 +4,14 @@ import com.lazy.kotlin.utils.log.*
 import com.lazy.kotlin.utils.apps.CloseMyApp
 import com.productivity.blockwise.Imports.Utils.SaveData.*
 import com.productivity.blockwise.Imports.Utils.AppsAndDevice.*
-import com.productivity.blockwise.Imports.Utils.NavControl.*
 import androidx.compose.runtime.*
 import com.productivity.blockwise.*
 import com.productivity.blockwise.Imports.Utils.*
 import com.productivity.blockwise.Imports.UI_visible.*
 import com.productivity.blockwise.Imports.UI_visible.Notification.*
+import com.lazy.kotlin.utils.navigation.*
+
+
 
 @Composable
 fun SettingsScreen() {
