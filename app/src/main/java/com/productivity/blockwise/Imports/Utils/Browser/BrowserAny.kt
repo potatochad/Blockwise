@@ -25,8 +25,9 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import android.view.LayoutInflater
 import com.productivity.blockwise.Imports.Utils.String.*
 import java.io.ByteArrayInputStream
-import com.productivity.blockwise.Imports.Utils.NavControl.*
 import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.utils.navigation.*
+
 
 
 @SuppressLint("SetJavaScriptEnabled")
