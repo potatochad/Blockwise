@@ -3,7 +3,6 @@
 package com.productivity.blockwise.Imports.UI_visible
 
 import com.productivity.blockwise.Imports.Utils.AppsAndDevice.*
-import com.productivity.blockwise.Imports.Utils.NavControl.*
 import androidx.compose.runtime.*
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
@@ -18,6 +17,7 @@ import android.content.*
 import android.provider.*
 import com.lazy.kotlin.App
 import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.utils.navigation.*
 
 
 @Composable
