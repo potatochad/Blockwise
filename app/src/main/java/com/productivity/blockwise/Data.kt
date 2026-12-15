@@ -198,36 +198,34 @@ fun AppStart() {
 
 	RunOnce {
 		Bar.userLocation = toLatLng(Bar.userLatLng)
+		
 		getMyAppLogs { Bar.logs.add(it) }
-		
-			
-		NavGraph {
-			default("Main") { Main() }
-		
-			url("WebKeywords") { WebKeywords() }
-			url("WebHome") { WebHome() }
-			url("WebWordConfigure/{WordId}") { 
-				var x: Str = it.url("WordId") ?: ""
-				WebWordConfigure(x) 
-			}
-	
-			url("filterExtraWeb") { filterExtraWeb() }
-
-			url("TestScreen") { TestScreen() }
-
-			url("SettingsScreen") { SettingsScreen() }
-			url("SettingsOtherScreen") { SettingsOtherScreen() }
-			url("LogsScreen") { LogsScreen() }
-
-			// popups ‼️Nav back on close
-			popup("AllowAppUsage") { AllowAppUsage() }
-		}
 	}
 
 	LazyMenu { Menu() }
 	
 
-	NavScreen()
+	NavScreen {
+		default("Main") { Main() }
+		
+		url("WebKeywords") { WebKeywords() }
+		url("WebHome") { WebHome() }
+		url("WebWordConfigure/{WordId}") { 
+			var x: Str = it.url("WordId") ?: ""
+			WebWordConfigure(x) 
+		}
+	
+		url("filterExtraWeb") { filterExtraWeb() }
+
+		url("TestScreen") { TestScreen() }
+
+		url("SettingsScreen") { SettingsScreen() }
+		url("SettingsOtherScreen") { SettingsOtherScreen() }
+		url("LogsScreen") { LogsScreen() }
+
+		// popups ‼️Nav back on close
+		popup("AllowAppUsage") { AllowAppUsage() }
+	}
 
 	
 }
