@@ -26,6 +26,7 @@ import kotlinx.coroutines.delay
 import com.productivity.blockwise.Imports.UI_visible.Notification.*
 import com.lazy.kotlin.AppState
 import com.lazy.kotlin.AppNav
+import com.lazy.kotlin.utils.log.getMyAppLogs
 import com.lazy.kotlin.utils.log.*
 
 /*! NEVER move bar and lists to another FOLDER, or other file
