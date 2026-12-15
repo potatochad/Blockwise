@@ -1,5 +1,6 @@
 ## Blockwise
 
+A fair warning: some of this code is probably held together by duct tape, questionable decisions, and two braincells. It works, though. Usually.
  
 ---
 
