@@ -202,7 +202,7 @@ fun AppStart() {
 		
 			
 		NavGraph {
-			url("Main") { Main() }
+			default("Main") { Main() }
 		
 			url("WebKeywords") { WebKeywords() }
 			url("WebHome") { WebHome() }
