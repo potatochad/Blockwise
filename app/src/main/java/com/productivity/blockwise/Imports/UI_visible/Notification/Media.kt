@@ -4,7 +4,6 @@
 
 package com.productivity.blockwise.Imports.UI_visible.Notification
 
-import com.productivity.blockwise.Imports.Utils.Log.*
 import com.productivity.blockwise.Imports.Utils.AppsAndDevice.*
 import com.productivity.blockwise.Imports.Utils.*
 import androidx.media3.common.MediaItem
@@ -19,6 +18,8 @@ import android.net.Uri
 import androidx.media3.common.Player
 import com.productivity.blockwise.Imports.Utils.Notification.*
 import com.productivity.blockwise.Imports.UI_visible.*
+import com.lazy.kotlin.utils.log.*
+
 
 //THIS GETS CALLED A LOT-> ADD A FORCED RUN ONCE
 private class MediaUI(
