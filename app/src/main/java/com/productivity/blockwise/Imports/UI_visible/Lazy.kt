@@ -5,7 +5,6 @@ package com.productivity.blockwise.Imports.UI_visible
 import android.annotation.SuppressLint
 import com.productivity.blockwise.Imports.Utils.SaveData.*
 import com.productivity.blockwise.Imports.Utils.AppsAndDevice.*
-import com.productivity.blockwise.Imports.Utils.NavControl.*
 import com.productivity.blockwise.Imports.Utils.ToX.*
 import com.productivity.blockwise.Imports.Utils.String.*
 import androidx.compose.ui.draw.*
@@ -47,6 +46,7 @@ import kotlin.math.*
 import androidx.compose.ui.zIndex
 import com.lazy.kotlin.AppH
 import com.lazy.kotlin.AppW
+import com.lazy.kotlin.utils.navigation.*
 
 
 
