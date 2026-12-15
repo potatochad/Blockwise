@@ -1,6 +1,5 @@
 package com.productivity.blockwise.Imports.UI_visible
 
-import com.productivity.blockwise.Imports.Utils.NavControl.*
 import com.productivity.blockwise.Imports.Utils.String.*
 import com.productivity.blockwise.Imports.Utils.*
 import androidx.compose.ui.draw.*
@@ -24,6 +23,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.window.*
 import androidx.compose.animation.*
 import com.lazy.kotlin.utils.log.*
+import com.lazy.kotlin.utils.navigation.*
 
 
 /*thumbColor: Color = Color.Unspecified,
