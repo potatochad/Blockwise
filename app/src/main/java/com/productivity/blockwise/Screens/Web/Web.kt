@@ -14,7 +14,9 @@ import androidx.compose.material.icons.filled.*
 import com.productivity.blockwise.Screens.*
 import com.productivity.blockwise.Imports.Utils.Browser.*
 import com.lazy.kotlin.utils.navigation.*
-
+import com.lazy.kotlin.ui.move
+import com.lazy.kotlin.ui.End
+import com.lazy.kotlin.ui.SafeMaxW
 
 
 @Composable
