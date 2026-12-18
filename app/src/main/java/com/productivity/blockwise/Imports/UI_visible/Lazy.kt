@@ -47,7 +47,9 @@ import androidx.compose.ui.zIndex
 import com.lazy.kotlin.AppH
 import com.lazy.kotlin.AppW
 import com.lazy.kotlin.utils.navigation.*
-
+import com.lazy.kotlin.ui.move
+import com.lazy.kotlin.ui.End
+import com.lazy.kotlin.ui.SafeMaxW
 
 
 
