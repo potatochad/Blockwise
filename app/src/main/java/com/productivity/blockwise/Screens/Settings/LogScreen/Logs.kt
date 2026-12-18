@@ -13,6 +13,9 @@ import androidx.compose.material3.*
 import com.lazy.kotlin.AppH
 import com.lazy.kotlin.AppW
 import com.lazy.kotlin.ui.Center
+import com.lazy.kotlin.ui.move
+import com.lazy.kotlin.ui.End
+import com.lazy.kotlin.ui.SafeMaxW
 
 
 
