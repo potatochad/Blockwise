@@ -13,6 +13,10 @@ import com.productivity.blockwise.Screens.*
 import com.productivity.blockwise.Imports.Utils.Browser.*
 import com.lazy.kotlin.utils.log.*
 import com.lazy.kotlin.utils.navigation.*
+import com.lazy.kotlin.ui.move
+import com.lazy.kotlin.ui.End
+import com.lazy.kotlin.ui.SafeMaxW
+import com.lazy.kotlin.ui.Weight
 
 
 @Composable
