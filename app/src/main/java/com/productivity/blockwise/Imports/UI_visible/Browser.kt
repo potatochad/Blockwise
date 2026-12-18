@@ -6,7 +6,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import android.annotation.SuppressLint
 import androidx.activity.compose.BackHandler
 import com.productivity.blockwise.Imports.Utils.Browser.*
-
+ 
 
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
