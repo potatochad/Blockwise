@@ -24,6 +24,9 @@ import androidx.compose.ui.window.*
 import androidx.compose.animation.*
 import com.lazy.kotlin.utils.log.*
 import com.lazy.kotlin.utils.navigation.*
+import com.lazy.kotlin.ui.move
+import com.lazy.kotlin.ui.End
+import com.lazy.kotlin.ui.SafeMaxW
 
 
 /*thumbColor: Color = Color.Unspecified,
