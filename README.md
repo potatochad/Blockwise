@@ -1,6 +1,6 @@
 ## Blockwise
 
-A fair warning: some of this code is probably held together by duct tape, questionable decisions, and two braincells. It works, though. Usually.
+A Kotlin-based browser with built-in content-blocking functionality. Currently under active development and not yet intended for production use.
  
 ---
 
