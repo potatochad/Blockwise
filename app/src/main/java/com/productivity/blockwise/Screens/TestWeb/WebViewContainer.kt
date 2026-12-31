@@ -1,4 +1,4 @@
-package com.example.screens
+package com.productivity.blockwise.Screens.TestWeb
 
 import android.app.Activity
 import android.content.ContextWrapper
