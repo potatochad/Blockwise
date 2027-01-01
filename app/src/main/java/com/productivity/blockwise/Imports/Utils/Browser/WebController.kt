@@ -40,12 +40,6 @@ class WebController(
 			}
 		}
 	}
-	
-    fun settings(configure: WebSettings.() -> Unit) {
-        webView.settings.apply {
-            configure()
-        }
-    }
 
 	fun zoomOut() = webView.zoomOut()
     fun reload() = webView.reload()
@@ -111,7 +105,7 @@ abstract class WebEngine(
 	var onConsoleMessage = mList<(ConsoleMessage) -> Unit>()
 
 	init {
-		webView.enable()
+		webView.enable()//enables settings stuff
 		swipeRefresh.setUp(webView)
         
         webView.webViewClient = object : WebViewClient() {
