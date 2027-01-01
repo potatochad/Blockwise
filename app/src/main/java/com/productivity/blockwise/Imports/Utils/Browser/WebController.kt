@@ -119,13 +119,10 @@ abstract class WebEngine(
 				onPageCommitVisible.forEach { it(url) }
 			}
 
-			private var lastFinishedUrl: Str? = null
-            override fun onPageFinished(view: WebView?, url: Str?) {
-                super.onPageFinished(view, url)
-				if (url == lastFinishedUrl) return
-				
-                onPageFinished.forEach { it(url) }
-            }
+			override fun onPageFinished(view: WebView?, url: Str?) {
+				super.onPageFinished(view, url)
+				onPageFinished.forEach { it(url) }
+			}
             override fun onLoadResource(view: WebView?, url: Str?) {
                 super.onLoadResource(view, url)
                 onLoadResource.forEach { it(url) }
