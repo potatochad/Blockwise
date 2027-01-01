@@ -38,6 +38,9 @@ fun WebView.enable(){
 		domStorageEnabled = yes
         useWideViewPort = yes
         loadWithOverviewMode = yes
+		
+		javaScriptCanOpenWindowsAutomatically = yes
+		setSupportMultipleWindows(yes)
 	}
 }
 
