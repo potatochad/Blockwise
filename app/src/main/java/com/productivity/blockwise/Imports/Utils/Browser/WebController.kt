@@ -272,7 +272,11 @@ abstract class WebEngine(
 				return no
 			}
 		}
-		webView.webChromeClient = chrome
+
+		
+		webView.chrome = chrome
+
+		
     }
 
 
