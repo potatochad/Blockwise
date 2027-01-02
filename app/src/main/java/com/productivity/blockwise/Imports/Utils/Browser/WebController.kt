@@ -15,6 +15,8 @@ import com.productivity.blockwise.Imports.UI_visible.Notification.*
 import android.util.Log
 import android.view.ViewGroup
 import android.os.Message
+import android.net.Uri
+import android.view.View
 
 
 class WebController(
