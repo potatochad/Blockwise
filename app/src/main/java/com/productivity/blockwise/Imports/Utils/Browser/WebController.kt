@@ -16,7 +16,7 @@ import android.util.Log
 import android.view.ViewGroup
 import android.os.Message
 import android.net.Uri
-import android.view.View
+import android.view.*
 
 
 class WebController(
@@ -96,6 +96,7 @@ abstract class WebEngine(
     val rootView = createRootView(ctx)
     val webView = getWebView(rootView)
     val swipeRefresh = getSwipeRefresh(rootView)
+	var popup: WebView? = null
 
 	var shouldOverrideUrlLoading = mList<(Str?) -> Bool>()
     var onPageFinished = mList<(Str?) -> Unit>()
@@ -159,6 +160,62 @@ abstract class WebEngine(
 				onConsoleMessage.forEach { it(message) }
 				return yes
 			}
+
+			
+
+			override fun onCreateWindow(
+				view: WebView?,
+				isDialog: Bool,
+				isUserGesture: Bool,
+				resultMsg: Message?
+			): Bool {
+				if (!isUserGesture || popup != null) return no
+
+				val parent = rootView as? android.view.ViewGroup ?: return no
+
+				
+				val child = WebView(ctx).apply {
+					settings.javaScriptEnabled = webView.settings.javaScriptEnabled
+					settings.domStorageEnabled = webView.settings.domStorageEnabled
+
+					webViewClient = WebViewClient()
+					webChromeClient = this@object
+				}
+
+				popup = child
+				webView.visibility = android.view.View.GONE
+
+				parent.addView(
+					child,
+					ViewGroup.LayoutParams(
+						ViewGroup.LayoutParams.MATCH_PARENT,
+						ViewGroup.LayoutParams.MATCH_PARENT
+					)
+				)
+
+				val transport = resultMsg?.obj as? WebView.WebViewTransport
+				    ?: return no
+
+				transport.setWebView(child)
+				resultMsg.sendToTarget()
+
+				return yes
+			}
+
+			override fun onCloseWindow(window: WebView?) {
+				val child = popup ?: return
+
+				(child.parent as? android.view.ViewGroup)?.removeView(child)
+
+				child.stopLoading()
+				child.destroy()
+
+				popup = null
+				webView.visibility = android.view.View.VISIBLE
+			}
+
+			
+
 			override fun onShowFileChooser(
 				webView: WebView?,
 				callback: ValueCallback<Array<Uri>>?,
