@@ -157,88 +157,55 @@ abstract class WebEngine(
 				onConsoleMessage.forEach { it(message) }
 				return yes
 			}
-        }
-
-
-		/*
-		
-webView.webChromeClient = object : WebChromeClient() {
-
-    override fun onProgressChanged(view: WebView?, newProgress: Int) {
-        onProgressChanged.forEach { it(newProgress) }
-    }
-
-    override fun onReceivedTitle(view: WebView?, title: Str?) {
-        onReceivedTitle.forEach { it(title) }
-    }
-
-    override fun onConsoleMessage(message: ConsoleMessage): Bool {
-        onConsoleMessage.forEach { it(message) }
-        return yes
-    }
-
-    // FILE UPLOADS
-    override fun onShowFileChooser(
-        webView: WebView?,
-        callback: ValueCallback<Array<Uri>>?,
-        params: FileChooserParams?
-    ): Bool {
-        //‼️‼️ NEED IMPLEMENT: Open Android file picker
-        //‼️‼️ NEED IMPLEMENT: Return selected file URI through callback
-        return no
-    }
-
-    // FULLSCREEN VIDEO
-    override fun onShowCustomView(
-        view: View?,
-        callback: CustomViewCallback?
-    ) {
-        //‼️‼️ NEED IMPLEMENT: Add view to fullscreen container
-        //‼️‼️ NEED IMPLEMENT: Hide normal browser UI
-    }
-
-    override fun onHideCustomView() {
-        //‼️‼️ NEED IMPLEMENT: Remove fullscreen view
-        //‼️‼️ NEED IMPLEMENT: Restore normal browser UI
-    }
-
-    // JAVASCRIPT ALERT
-    override fun onJsAlert(
-        view: WebView?,
-        url: String?,
-        message: String?,
-        result: JsResult?
-    ): Bool {
-        //‼️‼️ NEED IMPLEMENT: Show alert dialog
-        return no
-    }
-
-    // JAVASCRIPT CONFIRM
-    override fun onJsConfirm(
-        view: WebView?,
-        url: String?,
-        message: String?,
-        result: JsResult?
-    ): Bool {
-        //‼️‼️ NEED IMPLEMENT: Show confirm dialog
-        return no
-    }
-
-    // JAVASCRIPT PROMPT
-    override fun onJsPrompt(
-        view: WebView?,
-        url: String?,
-        message: String?,
-        defaultValue: String?,
-        result: JsPromptResult?
-    ): Bool {
-        //‼️‼️ NEED IMPLEMENT: Show input dialog
-        return no
-    }
-}
-
-
-		*/
+			override fun onShowFileChooser(
+				webView: WebView?,
+				callback: ValueCallback<Array<Uri>>?,
+				params: FileChooserParams?					
+			): Bool {
+				//NEED IMPLEMENT: Open Android file picker
+				//NEED IMPLEMENT: Return selected file URI through callback
+				return no
+			}
+			override fun onShowCustomView(
+				view: View?,
+				callback: CustomViewCallback?
+			) {
+				//NEED IMPLEMENT: Add view to fullscreen container
+				//NEED IMPLEMENT: Hide normal browser UI
+			}
+			override fun onHideCustomView() {
+				//NEED IMPLEMENT: Remove fullscreen view
+				//NEED IMPLEMENT: Restore normal browser UI
+			}
+			override fun onJsAlert(
+				view: WebView?,
+				url: Str?,
+				message: Str?,
+				result: JsResult?
+			): Bool {
+				//‼️‼️ NEED IMPLEMENT: Show alert dialog
+				return no
+			}
+			override fun onJsConfirm(
+				view: WebView?,
+				url: String?,
+				message: String?,
+				result: JsResult?
+			): Bool {
+				//‼️‼️ NEED IMPLEMENT: Show confirm dialog
+				return no
+			}
+			override fun onJsPrompt(
+				view: WebView?,
+				url: Str?,
+				message: Str?,
+				defaultValue: Str?,
+				result: JsPromptResult?
+			): Bool {
+				//‼️‼️ NEED IMPLEMENT: Show input dialog
+				return no
+			}
+		}
     }
 
 
