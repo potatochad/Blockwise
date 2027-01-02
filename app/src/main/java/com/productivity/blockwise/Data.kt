@@ -38,7 +38,7 @@ fun newDay() {
 }
 
 //!! Global var that shouldnt be saved
-var defaultScreen by mState("Main")
+var defaultScreen by mState("WebHome")
 val pkgMyApp = "com.productivity.blockwise"
 var SettingsItemCardColor = Color(0xFF121212)
 
@@ -167,7 +167,7 @@ fun InitAppState() {
 		}
 		.onLeaveApp {
 			Bar.leftApp = yes
-			defaultScreen = "Main"
+			defaultScreen = "WebHome"
 		}
 }
 
@@ -206,10 +206,10 @@ fun AppStart() {
 	
 
 	NavScreen {
-		default("Main") { Main() }
+		default("WebHome") { WebHome() }
 		
+		url("Main") { Main() }
 		url("WebKeywords") { WebKeywords() }
-		url("WebHome") { WebHome() }
 		url("WebWordConfigure/{WordId}") { 
 			var x: Str = it.url("WordId") ?: ""
 			WebWordConfigure(x) 

@@ -14,12 +14,13 @@ import androidx.compose.material.icons.filled.*
 import com.productivity.blockwise.Screens.*
 import com.productivity.blockwise.Imports.Utils.Browser.*
 import com.lazy.kotlin.utils.navigation.*
+import com.lazy.kotlin.utils.log.*
 
 
 
 @Composable
 fun Main(){
-
+    log("Rendering Main Screen with URL: ${Bar.Url}")
     RunOnce { MainStart() }
 
     //returns class: WebController
@@ -60,6 +61,7 @@ fun Main(){
 
 @Composable
 fun WebHome(){
+    log("Rendering WebHome Screen")
     var ctx = LocalContext.current
     val web = r { WebController(ctx) }
 
@@ -72,9 +74,10 @@ fun WebHome(){
             }
         },
         scroll = no,
+        backIcon = no,
         onBackIcon = { goTo("Main") }
     ) {
-
+        log("Rendering WebHome inner content")
         LazzyRow(Mod.centerX.space(5)) {
             Text("Home".size(28.sp))
         }
