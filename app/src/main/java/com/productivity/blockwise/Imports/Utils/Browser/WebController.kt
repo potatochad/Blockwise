@@ -169,6 +169,8 @@ abstract class WebEngine(
 				isUserGesture: Bool,
 				resultMsg: Message?
 			): Bool {
+				//IS DIALOG-> MEANS POPUP
+				//OTHERWISE-> YOU CREATE A NEW TAB
 				if (!isUserGesture || popup != null) return no
 
 				val parent = rootView as? android.view.ViewGroup ?: return no
