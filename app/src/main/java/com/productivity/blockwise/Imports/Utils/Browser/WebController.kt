@@ -147,9 +147,11 @@ abstract class WebEngine(
                 return super.shouldInterceptRequest(view, request)
             }
         }
+		
         
-        
-        webView.webChromeClient = object : WebChromeClient() {
+        //objects name is chrome
+        webView.webChromeClient = object : WebChromeClient() chrome {
+			
             override fun onProgressChanged(view: WebView?, newProgress: Int) {
                 onProgressChanged.forEach { it(newProgress) }
             }
@@ -181,7 +183,7 @@ abstract class WebEngine(
 					settings.domStorageEnabled = webView.settings.domStorageEnabled
 
 					webViewClient = WebViewClient()
-					webChromeClient = this@object
+					webChromeClient = this@chrome
 				}
 
 				popup = child
