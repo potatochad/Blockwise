@@ -98,6 +98,9 @@ abstract class WebEngine(
     val swipeRefresh = getSwipeRefresh(rootView)
 	var popup: WebView? = null
 
+	lateinit var chrome: WebChromeClient
+	
+
 	var shouldOverrideUrlLoading = mList<(Str?) -> Bool>()
     var onPageFinished = mList<(Str?) -> Unit>()
     var onLoadResource = mList<(Str?) -> Unit>()
@@ -150,7 +153,7 @@ abstract class WebEngine(
 		
         
         //objects name is chrome
-        webView.webChromeClient = object : WebChromeClient() chrome {
+        chrome = object : WebChromeClient() chrome {
 			
             override fun onProgressChanged(view: WebView?, newProgress: Int) {
                 onProgressChanged.forEach { it(newProgress) }
@@ -183,7 +186,7 @@ abstract class WebEngine(
 					settings.domStorageEnabled = webView.settings.domStorageEnabled
 
 					webViewClient = WebViewClient()
-					webChromeClient = this@chrome
+					webChromeClient = chrome//chrome object
 				}
 
 				popup = child
@@ -269,6 +272,7 @@ abstract class WebEngine(
 				return no
 			}
 		}
+		webView.webChromeClient = chrome
     }
 
 
