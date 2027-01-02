@@ -63,6 +63,14 @@ fun SwipeRefreshLayout.setUp(webView: WebView) {
 
 
 
+var WebView.chrome: WebChromeClient?
+    get() = webChromeClient
+    set(value) {
+        webChromeClient = value
+	}
+
+
+
 fun Str.isUrl() = startsWithAny(
     "http://",
     "https://",
