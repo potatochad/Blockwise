@@ -153,7 +153,7 @@ abstract class WebEngine(
 		
         
         //objects name is chrome
-        chrome = object : WebChromeClient() chrome {
+        chrome = object : WebChromeClient() {
 			
             override fun onProgressChanged(view: WebView?, newProgress: Int) {
                 onProgressChanged.forEach { it(newProgress) }
